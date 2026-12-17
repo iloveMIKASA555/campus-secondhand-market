@@ -8,3 +8,7 @@ server/uploads/*
 !server/uploads/.gitkeep
 .DS_Store
 Thumbs.db
+
+# 测试数据库
+tests/*.db
+tests/*.db-*

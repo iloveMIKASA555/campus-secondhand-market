@@ -70,7 +70,7 @@ const COMPLETED_ORDERS = [
   [1, 'wangwu', 4, 'pickup'],
   [14, 'zhangsan', 3, 'meet'],
   [18, 'wangwu', 2, 'meet'],
-  [16, 'lisi', 1, 'pickup'],
+  [17, 'lisi', 1, 'meet'],
   [7, 'zhangsan', 0, 'meet'],
   [28, 'zhaoliu', 0, 'pickup']
 ];
@@ -189,9 +189,10 @@ function runSeed() {
     function addThread(pNo, items) {
       const pid = productIds[pNo - 1];
       let parentId = null;
-      items.forEach(([u, content, isReply, t], i) => {
+      items.forEach(([u, content, isReply, t]) => {
         const info = insComment.run(pid, users[u], content, isReply ? parentId : null, t);
-        if (i === 0) parentId = Number(info.lastInsertRowid);
+        // 顶层留言成为后续回复的父留言；再次出现的顶层留言会开启新的对话
+        if (!isReply) parentId = Number(info.lastInsertRowid);
       });
     }
     addThread(15, [

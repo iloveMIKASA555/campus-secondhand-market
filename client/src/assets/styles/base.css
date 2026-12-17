@@ -1,0 +1,217 @@
+/* ================= 全局样式：变量 / 重置 / 通用类 ================= */
+:root {
+  /* 品牌色 */
+  --c-primary: #16a085;
+  --c-primary-dark: #0f7d68;
+  --c-primary-light: #e8f6f3;
+  --c-accent: #ff8a3d;
+  --c-accent-dark: #f06a1a;
+  --c-accent-light: #fff3ea;
+  /* 中性色 */
+  --c-title: #1f2937;
+  --c-text: #374151;
+  --c-muted: #6b7280;
+  --c-border: #e5e7eb;
+  --c-bg: #f5f7f8;
+  --c-card: #ffffff;
+  /* 尺寸 */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  --shadow-hover: 0 12px 28px rgba(15, 23, 42, 0.12);
+  --header-h: 64px;
+
+  /* Element Plus 主题色覆盖 */
+  --el-color-primary: #16a085;
+  --el-color-primary-light-3: #4db8a1;
+  --el-color-primary-light-5: #7fcdbc;
+  --el-color-primary-light-7: #b0e0d5;
+  --el-color-primary-light-8: #c9eae2;
+  --el-color-primary-light-9: #e8f6f3;
+  --el-color-primary-dark-2: #12866f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--c-text);
+  background: var(--c-bg);
+  line-height: 1.6;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--c-title);
+  line-height: 1.3;
+}
+
+/* ---------- 布局工具 ---------- */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.page {
+  padding: 24px 0 56px;
+  min-height: calc(100vh - var(--header-h) - 220px);
+}
+
+.card {
+  background: var(--c-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.section {
+  padding: 40px 0;
+}
+
+.price {
+  color: var(--c-accent);
+  font-weight: 700;
+}
+
+.text-muted {
+  color: var(--c-muted);
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ellipsis-2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ---------- 滚动渐入动效（v-reveal 指令） ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  will-change: opacity, transform;
+}
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- 页面切换过渡 ---------- */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.18s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* ---------- 商品网格 ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+@media (max-width: 480px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 响应式辅助 ---------- */
+.hide-mobile {
+  display: initial;
+}
+.only-mobile {
+  display: none !important;
+}
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+  .only-mobile {
+    display: initial !important;
+  }
+  .page {
+    padding: 16px 0 40px;
+  }
+  .section {
+    padding: 28px 0;
+  }
+  .card {
+    padding: 16px;
+  }
+}
+
+/* ---------- Element Plus 细节微调 ---------- */
+.el-button--primary {
+  --el-button-bg-color: var(--c-primary);
+  --el-button-border-color: var(--c-primary);
+}
+.el-pagination {
+  justify-content: center;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.el-dialog {
+  border-radius: var(--radius);
+}
