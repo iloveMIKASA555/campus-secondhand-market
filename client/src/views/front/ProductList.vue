@@ -100,7 +100,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed, onMounted, watch } from 'vue';
+import { ref, reactive, computed, onMounted, onBeforeUnmount, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { getProducts, getCategories } from '../../api';
 import { CONDITION_LIST } from '../../utils/format';
@@ -216,6 +216,21 @@ watch(
     fetchList();
   }
 );
+
+// 关键词输入防抖：停止输入 400ms 后自动搜索（按回车或点击按钮则立即搜索）
+let keywordTimer = null;
+watch(
+  () => filters.keyword,
+  (val) => {
+    if (route.path !== '/products') return;
+    clearTimeout(keywordTimer);
+    keywordTimer = setTimeout(() => {
+      const current = String(route.query.keyword || '');
+      if (val.trim() !== current) applyFilters();
+    }, 400);
+  }
+);
+onBeforeUnmount(() => clearTimeout(keywordTimer));
 
 onMounted(async () => {
   syncFromQuery();
