@@ -1,0 +1,17 @@
+{
+  "name": "campus-secondhand-market",
+  "version": "1.0.0",
+  "private": true,
+  "description": "校园二手市场销售系统 - Vue 3 + Express + SQLite",
+  "scripts": {
+    "postinstall": "npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n server,client -c green,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build",
+    "start": "node server/src/server.js",
+    "seed": "node server/src/seed.js",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

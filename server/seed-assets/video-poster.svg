@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#16A085"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#g)"/>
+  <circle cx="1100" cy="120" r="220" fill="#fff" opacity="0.08"/>
+  <circle cx="160" cy="640" r="180" fill="#fff" opacity="0.08"/>
+  <circle cx="640" cy="300" r="78" fill="#ffffff" opacity="0.95"/>
+  <polygon points="615,260 615,340 690,300" fill="#16A085"/>
+  <text x="640" y="460" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif">校园二手市场 · 平台使用指南</text>
+  <text x="640" y="515" font-size="26" fill="#ffffff" opacity="0.85" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif">发布闲置 → 沟通确认 → 当面交易 → 确认完成</text>
+</svg>
