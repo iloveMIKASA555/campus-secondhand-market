@@ -149,6 +149,6 @@ npm start
 - 使用 Git 管理，提交信息遵循 `chore:/feat:/docs:/fix:` 等规范；仓库保留了从项目初始化 → 后端完成 → 前端完成 → 文档与测试的真实提交记录。
 - 素材说明：
   - 商品图片（31 件商品共 57 张）、首页轮播图（3 张）、视频封面（1 张）均为实拍照片，来自免费图库 **Pixabay**（Pixabay Content License，可免费使用），已下载到本地 `server/seed-assets/`，逐张来源地址见 [`server/seed-assets/SOURCES.md`](server/seed-assets/SOURCES.md)；
-  - 首页视频为 MDN 提供的 CC0 公共领域示例短片（`client/public/video/guide.mp4`）；
+  - 首页视频 `client/public/video/guide.mp4` 为本项目自制的平台介绍短片（约 1 分 36 秒，1280×720）：画面取自系统真实界面截图与项目实拍图片，配中文合成旁白和轻背景音乐；封面 `poster.jpg` 取自视频标题画面；
   - 用户头像为 `server/src/gen-assets.js` 生成的姓氏首字 SVG；
   - 界面图标统一使用 Element Plus 线性图标（不使用 Emoji 充当图片或图标）。

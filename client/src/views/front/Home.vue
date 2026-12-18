@@ -105,7 +105,7 @@
         <div class="video-text" v-reveal>
           <span class="pill">校园短片</span>
           <h2>让闲置流动起来<br />四步完成一次校园交易</h2>
-          <p>看一段短片，感受校园里绿色循环的生活方式；下方四步带你快速了解从发布闲置到确认完成的完整流程。</p>
+          <p>观看平台介绍短片，约一分半钟带你走完从发布闲置、搜索筛选到下单确认的完整流程；下方四步快速了解交易步骤。</p>
           <ol class="steps">
             <li><b>01</b><div><strong>发布闲置</strong><span>拍照上传，填写成色与价格</span></div></li>
             <li><b>02</b><div><strong>留言沟通</strong><span>留言提问，卖家在线回复</span></div></li>
@@ -118,7 +118,7 @@
             <source src="/video/guide.mp4" type="video/mp4" />
             您的浏览器不支持 HTML5 视频播放。
           </video>
-          <p class="video-caption">示例视频素材（CC0 公共领域），仅用于课程演示</p>
+          <p class="video-caption">平台介绍短片（约 1 分 36 秒）· 画面取自系统实际界面，配音为合成旁白，仅用于课程演示</p>
         </div>
       </div>
     </section>
