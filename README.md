@@ -131,16 +131,20 @@ npm start
 
 ---
 
-## 六、线上部署（最后阶段 P7，详见 `开发方案.md` 第 9 节）
+## 六、线上部署（已上线）
 
-当前未部署，按方案在最后阶段执行：
+| 项 | 内容 |
+|---|---|
+| **线上地址** | **https://zhangruiyangzhenshuai.up.railway.app** |
+| 代码仓库 | https://github.com/iloveMIKASA555/campus-secondhand-market |
+| 托管平台 | Railway（免费套餐，无需绑定信用卡；使用根目录 `Dockerfile` 单服务部署） |
+| 部署方式 | 推送 `main` 分支 → Railway 自动拉取代码、`docker build`（安装依赖 → `vite build`）→ 启动 `node server/src/server.js`；一个服务同时提供前端页面、接口、图片与 SQLite 数据库，空库首次启动自动写入演示数据 |
+| 访问说明 | 免费实例无访问约几分钟后自动休眠，下次打开需等待数秒唤醒；视频文件约 15MB，国内首次加载可能稍慢 |
+| 已知限制 | 免费实例为临时磁盘，重新部署/重启后 SQLite 数据与用户上传图片会回到初始演示数据（启动时自动 seed，答辩演示不受影响）；如需持久化可在 Railway 挂载 Volume 或换云数据库 |
 
-1. 代码推送 GitHub；
-2. 后端部署到 Render（Web Service，启动命令 `node src/server.js`，环境变量 `JWT_SECRET`、`CORS_ORIGIN`；空库启动会自动建表并灌入演示数据）；
-3. 前端部署到 Vercel（Root Directory `client`，环境变量 `VITE_API_BASE=https://后端域名/api`、`VITE_STATIC_BASE=https://后端域名`；路由使用 Hash 模式，无需额外重写规则）；
-4. 线上走通主流程并截图，补入 `docs/04-测试分析报告.md` 的"线上部署验证"。
+> 备选部署文件：`render.yaml`（Render Blueprint，需绑定银行卡验证身份）、`Dockerfile`（任意支持 Docker 的平台如 Koyeb 等均可直接使用）。部署配置与踩坑记录见 `docs/04-测试分析报告.md` 第 9 节。
 
-已知限制：Render 免费实例为临时磁盘，服务重启后 SQLite 数据与上传图片会回到初始种子状态（启动时自动 seed，演示不受影响）；如需持久化可换用带持久磁盘的托管或对象存储。
+线上验证截图见 `docs/screenshots/online-*.png`（首页、搜索、详情、我的订单待确认完成、确认完成、管理后台看板）。
 
 ---
 
