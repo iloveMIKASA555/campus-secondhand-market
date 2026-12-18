@@ -12,3 +12,8 @@ Thumbs.db
 # 测试数据库
 tests/*.db
 tests/*.db-*
+
+# 课程原始文档与 Office 临时文件（不纳入代码仓库）
+~$*
+*.docx
+*.pdf
