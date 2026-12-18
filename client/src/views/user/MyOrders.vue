@@ -7,7 +7,7 @@
       </el-select>
     </div>
 
-    <el-tabs v-model="type" @tab-change="onFilterChange">
+    <el-tabs v-model="type" @tab-change="onTabChange">
       <el-tab-pane label="我买到的" name="buy" />
       <el-tab-pane label="我卖出的" name="sell" />
     </el-tabs>
@@ -91,7 +91,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import * as api from '../../api';
@@ -133,24 +133,63 @@ async function fetchTodoCounts() {
   }
 }
 
+// 请求序号：快速切换标签时丢弃过期请求的返回，避免旧数据覆盖新数据
+let reqSeq = 0;
+
+/** 立即清空旧列表并进入加载态（防止切换标签的瞬间用上一个标签的数据套用新标签的按钮规则） */
+function resetList() {
+  reqSeq += 1;
+  list.value = [];
+  total.value = 0;
+  loading.value = true;
+}
+
 async function fetchList() {
+  const seq = ++reqSeq;
   loading.value = true;
   try {
     const data = await api.getOrders({ type: type.value, status: status.value, page: page.value, pageSize });
+    if (seq !== reqSeq) return; // 已切换标签/筛选，丢弃旧请求结果
     list.value = data.list;
     total.value = data.total;
   } catch {
-    list.value = [];
+    if (seq === reqSeq) list.value = [];
   } finally {
-    loading.value = false;
+    if (seq === reqSeq) loading.value = false;
   }
 }
 
 function onFilterChange() {
   page.value = 1;
+  resetList();
   fetchList();
   fetchTodoCounts();
 }
+
+/** 切换"我买到的 / 我卖出的"标签：清空筛选与旧列表，并同步到地址栏 ?type= */
+function onTabChange(name) {
+  status.value = '';
+  page.value = 1;
+  resetList();
+  fetchList();
+  fetchTodoCounts();
+  if (route.query.type !== name) {
+    router.replace({ path: route.path, query: { ...route.query, type: name } });
+  }
+}
+
+// 地址栏 ?type= 变化时（例如从消息通知跳转过来）同步当前标签
+watch(
+  () => route.query.type,
+  (t) => {
+    const target = t === 'sell' ? 'sell' : 'buy';
+    if (target !== type.value) {
+      type.value = target;
+      status.value = '';
+      onFilterChange();
+    }
+  }
+);
 
 /** 一键只看待处理的订单 */
 function showOnlyTodo() {
@@ -193,11 +232,13 @@ async function act(order, action) {
       await api.cancelOrder(order.id, reason);
       ElMessage.success('订单已取消，商品已重新上架');
     }
+    resetList();
     fetchList();
     fetchTodoCounts();
     userStore.fetchUnread();
     window.dispatchEvent(new Event('orders-changed'));
   } catch {
+    resetList();
     fetchList();
     fetchTodoCounts();
     window.dispatchEvent(new Event('orders-changed'));
