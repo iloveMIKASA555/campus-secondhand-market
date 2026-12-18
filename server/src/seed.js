@@ -229,7 +229,8 @@ function runSeed() {
     insMsg.run(users.zhangsan, 'order', '王五 对你的商品「机械键盘 87 键 青轴」发起了购买，请及时确认', '/user/orders', 1, ago(1, 1));
     insMsg.run(users.zhangsan, 'order', '订单「SH20261215...」已取消：买家临时不需要了', '/user/orders', 1, ago(2, 5));
     insMsg.run(users.lisi, 'order', '王五 对你的商品「耐克运动鞋 42 码」发起了购买，请及时确认', '/user/orders', 1, ago(3));
-    insMsg.run(users.wangwu, 'order', '李四 对你的商品「捷安特山地自行车 24 速」发起了购买，请及时确认', '/user/orders', 0, ago(0, 4));
+    insMsg.run(users.wangwu, 'order', '李四 对你的商品「捷安特山地自行车 24 速」发起了购买，请及时确认', '/user/orders?type=sell', 0, ago(0, 4));
+    insMsg.run(users.wangwu, 'order', '卖家已确认你的订单「机械键盘 87 键 青轴」，请当面验货后点击「确认完成」', '/user/orders?type=buy', 0, ago(0, 6));
     insMsg.run(users.wangwu, 'comment', '李四 在你的商品「捷安特山地自行车 24 速」下留言：请问车架是几寸的？可以小刀吗？', '/products/15', 0, ago(1, 2));
     insMsg.run(users.lisi, 'order', '买家已确认完成订单，交易完成，成交金额 ¥180.00', '/user/orders', 0, ago(2, 2));
     insMsg.run(users.wangwu, 'system', '欢迎加入校园二手市场，发布闲置前请阅读交易安全提示。', '/products', 0, ago(5));

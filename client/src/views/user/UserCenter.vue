@@ -13,7 +13,11 @@
         <el-menu :default-active="route.path" router class="user-menu">
           <el-menu-item index="/user/profile"><el-icon><User /></el-icon><span>个人资料</span></el-menu-item>
           <el-menu-item index="/user/products"><el-icon><Goods /></el-icon><span>我的发布</span></el-menu-item>
-          <el-menu-item index="/user/orders"><el-icon><Tickets /></el-icon><span>我的订单</span></el-menu-item>
+          <el-menu-item index="/user/orders">
+            <el-icon><Tickets /></el-icon>
+            <span>我的订单</span>
+            <span v-if="todoCount" class="menu-badge">{{ todoCount }}</span>
+          </el-menu-item>
           <el-menu-item index="/user/favorites"><el-icon><Star /></el-icon><span>我的收藏</span></el-menu-item>
           <el-menu-item index="/user/messages">
             <el-icon><Bell /></el-icon>
@@ -36,23 +40,48 @@
 </template>
 
 <script setup>
-import { onMounted, watch } from 'vue';
+import { ref, onMounted, onBeforeUnmount, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import * as api from '../../api';
 import { useUserStore } from '../../stores/user';
 import { fileUrl } from '../../api/request';
 
 const route = useRoute();
 const router = useRouter();
 const userStore = useUserStore();
+// 待我处理的订单数量（买家待确认完成 + 卖家待确认订单）
+const todoCount = ref(0);
+
+async function fetchTodo() {
+  try {
+    const [a, b] = await Promise.all([
+      api.getOrders({ type: 'buy', status: 'confirmed', page: 1, pageSize: 1 }),
+      api.getOrders({ type: 'sell', status: 'pending', page: 1, pageSize: 1 })
+    ]);
+    todoCount.value = a.total + b.total;
+  } catch {
+    /* 忽略 */
+  }
+}
 
 onMounted(() => {
   userStore.fetchMe().catch(() => {});
   userStore.fetchUnread();
+  fetchTodo();
+  // 子页面（我的订单）确认/取消订单后通知侧边栏刷新角标
+  window.addEventListener('orders-changed', fetchTodo);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener('orders-changed', fetchTodo);
 });
 
 watch(
   () => route.path,
-  () => userStore.fetchUnread()
+  () => {
+    userStore.fetchUnread();
+    fetchTodo();
+  }
 );
 </script>
 

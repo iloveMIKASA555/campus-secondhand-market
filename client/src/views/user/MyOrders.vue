@@ -12,12 +12,33 @@
       <el-tab-pane label="我卖出的" name="sell" />
     </el-tabs>
 
+    <!-- 待处理提醒：有需要当前用户操作的订单时置顶提示 -->
+    <div v-if="type === 'buy' && todoConfirmed > 0" class="todo-banner">
+      <div class="todo-icon"><el-icon :size="20"><Bell /></el-icon></div>
+      <div class="todo-text">
+        <strong>你有 {{ todoConfirmed }} 笔订单等待你「确认完成」</strong>
+        <span>请按约定当面验货、付款无误后，点击下方订单卡片里的橙色「确认完成」按钮，交易即完成。</span>
+      </div>
+      <el-button type="warning" round @click="showOnlyTodo">只看待确认完成</el-button>
+    </div>
+    <div v-else-if="type === 'sell' && todoPending > 0" class="todo-banner">
+      <div class="todo-icon"><el-icon :size="20"><Bell /></el-icon></div>
+      <div class="todo-text">
+        <strong>你有 {{ todoPending }} 笔新订单等待你「确认订单」</strong>
+        <span>买家已下单并锁定商品，请及时确认或拒绝，确认后与买家约定时间当面交易。</span>
+      </div>
+      <el-button type="warning" round @click="showOnlyTodo">只看待确认订单</el-button>
+    </div>
+
     <div v-loading="loading" class="list">
-      <div v-for="o in list" :key="o.id" class="order-card">
+      <div v-for="o in list" :key="o.id" class="order-card" :class="{ actionable: isActionable(o) }">
         <div class="order-top">
           <span class="order-no">订单号：{{ o.order_no }}</span>
           <span class="text-muted time">{{ formatDateTime(o.created_at) }}</span>
-          <el-tag :type="ORDER_STATUS[o.status]?.type" effect="light" round class="status-tag">{{ ORDER_STATUS[o.status]?.label || o.status }}</el-tag>
+          <span class="top-tags">
+            <el-tag v-if="isActionable(o)" type="warning" effect="dark" round class="todo-tag">待你处理</el-tag>
+            <el-tag :type="ORDER_STATUS[o.status]?.type" effect="light" round class="status-tag">{{ ORDER_STATUS[o.status]?.label || o.status }}</el-tag>
+          </span>
         </div>
 
         <div class="order-body">
@@ -39,19 +60,23 @@
 
         <div class="order-actions">
           <template v-if="type === 'buy'">
-            <el-button v-if="o.status === 'confirmed'" type="primary" round @click="act(o, 'complete')">确认完成</el-button>
-            <el-button v-if="['pending', 'confirmed'].includes(o.status)" round @click="act(o, 'cancel')">取消订单</el-button>
             <span v-if="o.status === 'pending'" class="hint text-muted">等待卖家确认，确认后请按约定当面交易</span>
-            <span v-if="o.status === 'confirmed'" class="hint text-muted">请当面验货无误后点击「确认完成」</span>
+            <span v-if="o.status === 'confirmed'" class="hint todo-hint">请当面验货、付款无误后，点击右侧橙色「确认完成」按钮</span>
             <span v-if="o.status === 'completed'" class="hint success">交易已完成，感谢你让好物流转起来</span>
+            <el-button v-if="['pending', 'confirmed'].includes(o.status)" round @click="act(o, 'cancel')">取消订单</el-button>
+            <el-button v-if="o.status === 'confirmed'" type="warning" size="large" round class="btn-confirm-done" @click="act(o, 'complete')">
+              <el-icon style="margin-right: 5px"><CircleCheck /></el-icon>确认完成
+            </el-button>
           </template>
           <template v-else>
-            <el-button v-if="o.status === 'pending'" type="primary" round @click="act(o, 'confirm')">确认订单</el-button>
-            <el-button v-if="o.status === 'pending'" type="danger" plain round @click="act(o, 'cancel')">拒绝订单</el-button>
-            <el-button v-if="o.status === 'confirmed'" round @click="act(o, 'cancel')">取消订单</el-button>
-            <span v-if="o.status === 'pending'" class="hint text-muted">买家已下单，请尽快确认或拒绝</span>
+            <span v-if="o.status === 'pending'" class="hint todo-hint">买家已下单，请尽快确认或拒绝</span>
             <span v-if="o.status === 'confirmed'" class="hint text-muted">等待买家当面验货后确认完成</span>
             <span v-if="o.status === 'completed'" class="hint success">交易已完成，成交金额 {{ formatPrice(o.price) }}</span>
+            <el-button v-if="o.status === 'pending'" type="danger" plain round @click="act(o, 'cancel')">拒绝订单</el-button>
+            <el-button v-if="o.status === 'confirmed'" round @click="act(o, 'cancel')">取消订单</el-button>
+            <el-button v-if="o.status === 'pending'" type="primary" size="large" round class="btn-confirm-done primary" @click="act(o, 'confirm')">
+              <el-icon style="margin-right: 5px"><CircleCheck /></el-icon>确认订单
+            </el-button>
           </template>
         </div>
       </div>
@@ -86,6 +111,27 @@ const total = ref(0);
 const page = ref(1);
 const pageSize = 5;
 const loading = ref(true);
+// 待当前用户处理的订单数量（买家：待确认完成；卖家：待确认订单）
+const todoConfirmed = ref(0);
+const todoPending = ref(0);
+
+/** 该订单是否正等待当前用户操作 */
+function isActionable(o) {
+  return type.value === 'buy' ? o.status === 'confirmed' : o.status === 'pending';
+}
+
+async function fetchTodoCounts() {
+  try {
+    const [confirmed, pending] = await Promise.all([
+      api.getOrders({ type: 'buy', status: 'confirmed', page: 1, pageSize: 1 }),
+      api.getOrders({ type: 'sell', status: 'pending', page: 1, pageSize: 1 })
+    ]);
+    todoConfirmed.value = confirmed.total;
+    todoPending.value = pending.total;
+  } catch {
+    /* 忽略 */
+  }
+}
 
 async function fetchList() {
   loading.value = true;
@@ -103,6 +149,13 @@ async function fetchList() {
 function onFilterChange() {
   page.value = 1;
   fetchList();
+  fetchTodoCounts();
+}
+
+/** 一键只看待处理的订单 */
+function showOnlyTodo() {
+  status.value = type.value === 'buy' ? 'confirmed' : 'pending';
+  onFilterChange();
 }
 
 async function act(order, action) {
@@ -141,13 +194,20 @@ async function act(order, action) {
       ElMessage.success('订单已取消，商品已重新上架');
     }
     fetchList();
+    fetchTodoCounts();
     userStore.fetchUnread();
+    window.dispatchEvent(new Event('orders-changed'));
   } catch {
     fetchList();
+    fetchTodoCounts();
+    window.dispatchEvent(new Event('orders-changed'));
   }
 }
 
-onMounted(fetchList);
+onMounted(() => {
+  fetchList();
+  fetchTodoCounts();
+});
 </script>
 
 <style scoped>
@@ -166,6 +226,59 @@ onMounted(fetchList);
 }
 .status-select {
   width: 150px;
+}
+/* 待处理提醒条 */
+.todo-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #fff3e6, #fffaF4);
+  border: 1px solid #ffd2a8;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.todo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff9a4d, #ff7a26);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(255, 122, 38, 0.3);
+}
+.todo-text {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.todo-text strong {
+  color: #c2410c;
+  font-size: 15.5px;
+}
+.todo-text span {
+  font-size: 12.5px;
+  color: #9a5b2e;
+  line-height: 1.6;
+}
+.top-tags {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.todo-tag {
+  animation: tag-blink 1.4s ease-in-out infinite;
+}
+@keyframes tag-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
 }
 .list {
   min-height: 200px;
@@ -194,7 +307,34 @@ onMounted(fetchList);
   color: var(--c-title);
 }
 .status-tag {
-  margin-left: auto;
+  margin-left: 0;
+}
+.order-card.actionable {
+  border-color: #ffb27a;
+  background: #fffaf5;
+  box-shadow: 0 4px 16px rgba(255, 138, 61, 0.14);
+}
+.btn-confirm-done {
+  font-weight: 700;
+  font-size: 15px;
+  height: 44px;
+  padding: 0 26px;
+  animation: pulse-done 1.6s ease-in-out infinite;
+}
+.btn-confirm-done.primary {
+  animation: pulse-done-primary 1.6s ease-in-out infinite;
+}
+@keyframes pulse-done {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 138, 61, 0.5); }
+  50% { box-shadow: 0 0 0 9px rgba(255, 138, 61, 0); }
+}
+@keyframes pulse-done-primary {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(22, 160, 133, 0.45); }
+  50% { box-shadow: 0 0 0 9px rgba(22, 160, 133, 0); }
+}
+.hint.todo-hint {
+  color: #c2410c;
+  font-weight: 600;
 }
 .order-body {
   display: flex;
