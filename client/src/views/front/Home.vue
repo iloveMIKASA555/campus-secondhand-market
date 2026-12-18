@@ -118,7 +118,6 @@
             <source src="/video/guide.mp4" type="video/mp4" />
             您的浏览器不支持 HTML5 视频播放。
           </video>
-          <p class="video-caption">平台介绍短片（约 1 分 36 秒）· 画面取自系统实际界面，配音为合成旁白，仅用于课程演示</p>
         </div>
       </div>
     </section>
@@ -589,12 +588,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
   background: #000;
   aspect-ratio: 16 / 9;
   display: block;
-}
-.video-caption {
-  margin-top: 8px;
-  font-size: 12px;
-  color: #8fb3ad;
-  text-align: center;
 }
 
 /* ---------- 公告 ---------- */
