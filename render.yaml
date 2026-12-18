@@ -1,0 +1,15 @@
+# Render Blueprint：在 Render 控制台 New + → Blueprint 选择本仓库即可自动创建免费 Web 服务
+# 单进程同时提供前端页面、接口、图片与 SQLite 数据库（空库首次启动自动写入演示数据）
+services:
+  - type: web
+    name: campus-secondhand-market
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+      - key: JWT_SECRET
+        generateValue: true
