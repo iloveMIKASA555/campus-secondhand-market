@@ -41,7 +41,7 @@
         </div>
       </div>
 
-      <EmptyState v-if="!loading && !list.length" icon="📦" :text="emptyText" description="把闲置好物发布出来，让它遇见新主人">
+      <EmptyState v-if="!loading && !list.length" icon="Box" :text="emptyText" description="把闲置好物发布出来，让它遇见新主人">
         <el-button type="primary" round @click="router.push('/publish')">去发布闲置</el-button>
       </EmptyState>
     </div>

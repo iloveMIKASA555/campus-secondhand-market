@@ -28,7 +28,7 @@
           <span class="filter-label">分类：</span>
           <button class="tag-btn" :class="{ active: !filters.categoryId }" @click="pickCategory('')">全部</button>
           <button v-for="c in categories" :key="c.id" class="tag-btn" :class="{ active: String(filters.categoryId) === String(c.id) }" @click="pickCategory(c.id)">
-            {{ c.icon }} {{ c.name }}
+            <CategoryIcon :name="c.icon" :size="14" />{{ c.name }}
           </button>
         </div>
 
@@ -79,7 +79,7 @@
               <ProductCard :product="p" />
             </div>
           </div>
-          <EmptyState v-else icon="🔍" text="没有找到符合条件的闲置" description="换个关键词或放宽筛选条件试试吧">
+          <EmptyState v-else icon="Search" text="没有找到符合条件的闲置" description="换个关键词或放宽筛选条件试试吧">
             <el-button type="primary" round @click="resetFilters">清空筛选条件</el-button>
           </EmptyState>
 
@@ -106,6 +106,7 @@ import { getProducts, getCategories } from '../../api';
 import { CONDITION_LIST } from '../../utils/format';
 import ProductCard from '../../components/ProductCard.vue';
 import EmptyState from '../../components/EmptyState.vue';
+import CategoryIcon from '../../components/CategoryIcon.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -292,6 +293,9 @@ onMounted(async () => {
   flex-shrink: 0;
 }
 .tag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   border: 1px solid var(--c-border);
   background: #fff;
   border-radius: 18px;

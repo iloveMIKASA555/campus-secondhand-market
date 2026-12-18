@@ -43,7 +43,7 @@
             <el-button v-if="['pending', 'confirmed'].includes(o.status)" round @click="act(o, 'cancel')">取消订单</el-button>
             <span v-if="o.status === 'pending'" class="hint text-muted">等待卖家确认，确认后请按约定当面交易</span>
             <span v-if="o.status === 'confirmed'" class="hint text-muted">请当面验货无误后点击「确认完成」</span>
-            <span v-if="o.status === 'completed'" class="hint success">交易已完成，感谢你让好物流转起来 🌱</span>
+            <span v-if="o.status === 'completed'" class="hint success">交易已完成，感谢你让好物流转起来</span>
           </template>
           <template v-else>
             <el-button v-if="o.status === 'pending'" type="primary" round @click="act(o, 'confirm')">确认订单</el-button>
@@ -56,7 +56,7 @@
         </div>
       </div>
 
-      <EmptyState v-if="!loading && !list.length" icon="📋" :text="type === 'buy' ? '你还没有买到的订单' : '你还没有卖出的订单'" :description="type === 'buy' ? '去逛逛，把心仪的闲置带回家' : '发布闲置后，买家下单会显示在这里'">
+      <EmptyState v-if="!loading && !list.length" icon="Tickets" :text="type === 'buy' ? '你还没有买到的订单' : '你还没有卖出的订单'" :description="type === 'buy' ? '去逛逛，把心仪的闲置带回家' : '发布闲置后，买家下单会显示在这里'">
         <el-button type="primary" round @click="router.push(type === 'buy' ? '/products' : '/publish')">{{ type === 'buy' ? '去逛逛' : '去发布闲置' }}</el-button>
       </EmptyState>
     </div>

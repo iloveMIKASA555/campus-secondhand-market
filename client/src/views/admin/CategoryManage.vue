@@ -11,7 +11,7 @@
     <el-table :data="list" v-loading="loading" stripe style="width: 100%">
       <el-table-column prop="id" label="ID" width="70" />
       <el-table-column label="图标" width="90" align="center">
-        <template #default="{ row }"><span class="cat-icon">{{ row.icon }}</span></template>
+        <template #default="{ row }"><span class="cat-icon"><CategoryIcon :name="row.icon" :size="22" /></span></template>
       </el-table-column>
       <el-table-column prop="name" label="分类名称" min-width="140" />
       <el-table-column prop="sort" label="排序值" width="100" align="center" />
@@ -26,15 +26,17 @@
       </el-table-column>
     </el-table>
 
-    <el-dialog v-model="dialogVisible" :title="form.id ? '编辑分类' : '新增分类'" width="440px" :close-on-click-modal="false">
+    <el-dialog v-model="dialogVisible" :title="form.id ? '编辑分类' : '新增分类'" width="480px" :close-on-click-modal="false">
       <el-form ref="formRef" :model="form" :rules="rules" label-position="top">
         <el-form-item label="分类名称" prop="name">
           <el-input v-model="form.name" maxlength="10" show-word-limit placeholder="例如：教材书籍" />
         </el-form-item>
-        <el-form-item label="图标（Emoji）" prop="icon">
-          <el-input v-model="form.icon" maxlength="4" placeholder="输入一个 Emoji 作为分类图标" />
-          <div class="emoji-picks">
-            <button v-for="e in emojiList" :key="e" type="button" class="emoji-btn" :class="{ active: form.icon === e }" @click="form.icon = e">{{ e }}</button>
+        <el-form-item label="分类图标" prop="icon">
+          <div class="icon-picker">
+            <button v-for="it in iconList" :key="it.name" type="button" class="icon-btn" :class="{ active: form.icon === it.name }" :title="it.label" @click="form.icon = it.name">
+              <el-icon :size="20"><component :is="it.name" /></el-icon>
+              <span>{{ it.label }}</span>
+            </button>
           </div>
         </el-form-item>
         <el-form-item label="排序值（数字越小越靠前）" prop="sort">
@@ -53,18 +55,38 @@
 import { ref, reactive, onMounted } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import * as api from '../../api';
+import CategoryIcon from '../../components/CategoryIcon.vue';
 
 const list = ref([]);
 const loading = ref(true);
 const dialogVisible = ref(false);
 const saving = ref(false);
 const formRef = ref();
-const emojiList = ['📚', '📱', '🧴', '🏀', '👟', '💄', '🚲', '📦', '🎸', '🎮', '🧸', '🪑', '💻', '🎧', '📷', '🍳'];
 
-const form = reactive({ id: null, name: '', icon: '📦', sort: 10 });
+// 可选图标（名称与 Element Plus 图标组件一致，由 CategoryIcon 校验映射）
+const iconList = [
+  { name: 'Reading', label: '书籍' },
+  { name: 'Notebook', label: '文具' },
+  { name: 'Monitor', label: '数码' },
+  { name: 'Iphone', label: '手机' },
+  { name: 'Headset', label: '耳机' },
+  { name: 'Camera', label: '摄影' },
+  { name: 'House', label: '生活' },
+  { name: 'Coffee', label: '饮品' },
+  { name: 'Basketball', label: '运动' },
+  { name: 'Bicycle', label: '代步' },
+  { name: 'ShoppingBag', label: '服饰' },
+  { name: 'Brush', label: '美妆' },
+  { name: 'Suitcase', label: '箱包' },
+  { name: 'Trophy', label: '奖品' },
+  { name: 'Box', label: '闲置' },
+  { name: 'CollectionTag', label: '其他' }
+];
+
+const form = reactive({ id: null, name: '', icon: 'CollectionTag', sort: 10 });
 const rules = {
   name: [{ required: true, message: '请输入分类名称', trigger: 'blur' }],
-  icon: [{ required: true, message: '请设置分类图标', trigger: 'blur' }]
+  icon: [{ required: true, message: '请选择分类图标', trigger: 'change' }]
 };
 
 async function fetchList() {
@@ -80,7 +102,7 @@ async function fetchList() {
 
 function openDialog(row) {
   if (row) Object.assign(form, { id: row.id, name: row.name, icon: row.icon, sort: row.sort });
-  else Object.assign(form, { id: null, name: '', icon: '📦', sort: (list.value.length + 1) * 10 });
+  else Object.assign(form, { id: null, name: '', icon: 'CollectionTag', sort: (list.value.length + 1) * 10 });
   dialogVisible.value = true;
   formRef.value?.clearValidate();
 }
@@ -108,7 +130,7 @@ async function save() {
 
 async function remove(row) {
   try {
-    await ElMessageBox.confirm(`确定删除分类「${row.icon} ${row.name}」吗？`, '删除分类', { type: 'warning', confirmButtonText: '确定删除', cancelButtonText: '取消' });
+    await ElMessageBox.confirm(`确定删除分类「${row.name}」吗？`, '删除分类', { type: 'warning', confirmButtonText: '确定删除', cancelButtonText: '取消' });
   } catch {
     return;
   }
@@ -144,27 +166,43 @@ onMounted(fetchList);
   margin-top: 2px;
 }
 .cat-icon {
-  font-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--c-primary-light);
+  color: var(--c-primary);
 }
-.emoji-picks {
+.icon-picker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+.icon-btn {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
-}
-.emoji-btn {
-  width: 34px;
-  height: 34px;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 4px;
   border-radius: 8px;
   border: 1px solid var(--c-border);
   background: #fff;
-  font-size: 18px;
+  color: var(--c-text);
+  font-size: 12px;
   cursor: pointer;
   transition: all 0.15s;
 }
-.emoji-btn:hover,
-.emoji-btn.active {
+.icon-btn:hover {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+}
+.icon-btn.active {
   border-color: var(--c-primary);
   background: var(--c-primary-light);
+  color: var(--c-primary);
+  font-weight: 600;
 }
 </style>

@@ -2,7 +2,7 @@
   <header class="navbar">
     <div class="container navbar-inner">
       <router-link to="/" class="logo">
-        <span class="logo-icon">♻️</span>
+        <span class="logo-icon"><el-icon :size="22"><PriceTag /></el-icon></span>
         <span class="logo-text">
           <strong>校园二手市场</strong>
           <small>销售系统</small>
@@ -63,7 +63,7 @@
             </div>
           </template>
           <template v-else>
-            <el-avatar :size="44">👋</el-avatar>
+            <el-avatar :size="44" class="drawer-avatar"><el-icon :size="22"><User /></el-icon></el-avatar>
             <div>
               <strong>欢迎来到校园二手市场</strong>
               <p class="text-muted">登录后即可发布闲置、下单购买</p>
@@ -71,19 +71,19 @@
           </template>
         </div>
         <nav class="drawer-nav">
-          <router-link to="/" @click="drawerVisible = false">🏠 首页</router-link>
-          <router-link to="/products" @click="drawerVisible = false">🛍️ 全部闲置</router-link>
-          <router-link to="/publish" @click="drawerVisible = false">➕ 发布闲置</router-link>
+          <router-link to="/" @click="drawerVisible = false"><el-icon><HomeFilled /></el-icon>首页</router-link>
+          <router-link to="/products" @click="drawerVisible = false"><el-icon><Goods /></el-icon>全部闲置</router-link>
+          <router-link to="/publish" @click="drawerVisible = false"><el-icon><Plus /></el-icon>发布闲置</router-link>
           <template v-if="userStore.isLogin">
-            <router-link to="/user/profile" @click="drawerVisible = false">👤 个人中心</router-link>
-            <router-link to="/user/orders" @click="drawerVisible = false">📋 我的订单</router-link>
-            <router-link to="/user/messages" @click="drawerVisible = false">🔔 消息通知<span v-if="userStore.unread" class="dot">{{ userStore.unread }}</span></router-link>
-            <router-link v-if="userStore.isAdmin" to="/admin/dashboard" @click="drawerVisible = false">⚙️ 管理后台</router-link>
-            <a href="javascript:;" @click="handleLogout">🚪 退出登录</a>
+            <router-link to="/user/profile" @click="drawerVisible = false"><el-icon><User /></el-icon>个人中心</router-link>
+            <router-link to="/user/orders" @click="drawerVisible = false"><el-icon><Tickets /></el-icon>我的订单</router-link>
+            <router-link to="/user/messages" @click="drawerVisible = false"><el-icon><Bell /></el-icon>消息通知<span v-if="userStore.unread" class="dot">{{ userStore.unread }}</span></router-link>
+            <router-link v-if="userStore.isAdmin" to="/admin/dashboard" @click="drawerVisible = false"><el-icon><Setting /></el-icon>管理后台</router-link>
+            <a href="javascript:;" @click="handleLogout"><el-icon><SwitchButton /></el-icon>退出登录</a>
           </template>
           <template v-else>
-            <router-link to="/login" @click="drawerVisible = false">🔑 登录</router-link>
-            <router-link to="/register" @click="drawerVisible = false">✨ 免费注册</router-link>
+            <router-link to="/login" @click="drawerVisible = false"><el-icon><Key /></el-icon>登录</router-link>
+            <router-link to="/register" @click="drawerVisible = false"><el-icon><CircleCheck /></el-icon>免费注册</router-link>
           </template>
         </nav>
       </div>
@@ -153,10 +153,15 @@ watch(
   height: 40px;
   border-radius: 12px;
   background: linear-gradient(135deg, #16a085, #2bc0a0);
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 22px;
+}
+.drawer-avatar {
+  background: var(--c-primary-light);
+  color: var(--c-primary);
 }
 .logo-text {
   display: flex;
@@ -248,6 +253,9 @@ watch(
   margin-top: 12px;
 }
 .drawer-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 12px 10px;
   border-radius: 8px;
   font-size: 15px;

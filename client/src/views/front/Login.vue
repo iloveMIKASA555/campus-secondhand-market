@@ -4,21 +4,21 @@
       <!-- 左侧品牌区 -->
       <div class="auth-brand hide-mobile">
         <router-link to="/" class="brand-logo">
-          <span class="logo-icon">♻️</span>
+          <span class="logo-icon"><el-icon :size="18"><PriceTag /></el-icon></span>
           <span>校园二手市场销售系统</span>
         </router-link>
-        <h2>欢迎回来 👋</h2>
+        <h2>欢迎回来</h2>
         <p>登录后即可发布闲置、收藏好物、下单购买，还能在留言区和同学交流。</p>
         <ul class="brand-points">
-          <li><span>🎓</span>校内同学面对面交易，安全放心</li>
-          <li><span>🌱</span>让闲置循环起来，绿色又省钱</li>
-          <li><span>💬</span>留言问答、订单进度站内消息提醒</li>
+          <li><span><el-icon><School /></el-icon></span>校内同学面对面交易，安全放心</li>
+          <li><span><el-icon><PriceTag /></el-icon></span>让闲置循环起来，绿色又省钱</li>
+          <li><span><el-icon><ChatDotRound /></el-icon></span>留言问答、订单进度站内消息提醒</li>
         </ul>
       </div>
 
       <!-- 右侧表单区 -->
       <div class="auth-form">
-        <router-link to="/" class="back-home">← 返回首页</router-link>
+        <router-link to="/" class="back-home"><el-icon><ArrowLeft /></el-icon>返回首页</router-link>
         <h1>登录</h1>
         <p class="sub text-muted">还没有账号？<router-link :to="{ path: '/register', query: route.query }" class="link">立即注册</router-link></p>
 
@@ -39,9 +39,9 @@
         <div class="demo-box">
           <p>演示账号（点击快速填充）：</p>
           <div class="demo-list">
-            <button type="button" @click="fill('zhangsan')">👤 学生 zhangsan / 123456</button>
-            <button type="button" @click="fill('lisi')">👤 学生 lisi / 123456</button>
-            <button type="button" @click="fill('admin')">🛠️ 管理员 admin / 123456</button>
+            <button type="button" @click="fill('zhangsan')"><el-icon><User /></el-icon>学生 zhangsan / 123456</button>
+            <button type="button" @click="fill('lisi')"><el-icon><User /></el-icon>学生 lisi / 123456</button>
+            <button type="button" @click="fill('admin')"><el-icon><Setting /></el-icon>管理员 admin / 123456</button>
           </div>
         </div>
       </div>
@@ -141,6 +141,7 @@ async function submit() {
   display: flex;
   align-items: center;
   justify-content: center;
+  color: #fff;
 }
 .auth-brand h2 {
   color: #fff;
@@ -182,6 +183,9 @@ async function submit() {
   flex-direction: column;
 }
 .back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 13px;
   color: var(--c-muted);
   margin-bottom: 18px;
@@ -225,6 +229,9 @@ async function submit() {
   margin-top: 8px;
 }
 .demo-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   border: 1px solid #d5e5e2;
   background: #fff;
   border-radius: 8px;

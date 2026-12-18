@@ -12,7 +12,9 @@
         <template #prefix><el-icon><Search /></el-icon></template>
       </el-input>
       <el-select v-model="filters.categoryId" placeholder="全部分类" clearable class="w-150">
-        <el-option v-for="c in categories" :key="c.id" :label="`${c.icon} ${c.name}`" :value="c.id" />
+        <el-option v-for="c in categories" :key="c.id" :label="c.name" :value="c.id">
+          <span class="cat-option"><CategoryIcon :name="c.icon" :size="15" />{{ c.name }}</span>
+        </el-option>
       </el-select>
       <el-select v-model="filters.status" placeholder="全部状态" clearable class="w-130">
         <el-option v-for="(v, k) in PRODUCT_STATUS" :key="k" :label="v.label" :value="k" />
@@ -76,6 +78,7 @@ import { ElMessage, ElMessageBox } from 'element-plus';
 import * as api from '../../api';
 import { fileUrl } from '../../api/request';
 import { formatPrice, formatDateTime, PRODUCT_STATUS, productStatusLabel } from '../../utils/format';
+import CategoryIcon from '../../components/CategoryIcon.vue';
 
 const router = useRouter();
 const categories = ref([]);
@@ -192,6 +195,11 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+.cat-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 .cover {
   width: 64px;

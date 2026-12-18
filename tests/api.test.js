@@ -177,7 +177,7 @@ test('订单完整状态机：下单锁定 → 卖家确认 → 买家完成（�
   const mine = await api(
     'POST',
     '/api/products',
-    { title: '自测商品-不可购买自己的商品', categoryId: 8, price: 12, condition: '九成新', description: '用于测试不能购买自己发布的商品', images: ['/uploads/seed/p30-1.svg'] },
+    { title: '自测商品-不可购买自己的商品', categoryId: 8, price: 12, condition: '九成新', description: '用于测试不能购买自己发布的商品', images: ['/uploads/seed/p30-1.jpg'] },
     zhangsan
   );
   assert.equal(mine.status, 201, mine.json.message);

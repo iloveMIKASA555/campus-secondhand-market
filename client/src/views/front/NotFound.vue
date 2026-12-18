@@ -2,7 +2,7 @@
   <div class="nf-page">
     <header class="nf-header">
       <div class="container nf-header-inner">
-        <router-link to="/" class="nf-logo">♻️ 校园二手市场销售系统</router-link>
+        <router-link to="/" class="nf-logo"><el-icon :size="20"><PriceTag /></el-icon>校园二手市场销售系统</router-link>
         <nav>
           <router-link to="/">首页</router-link>
           <router-link to="/products">全部闲置</router-link>
@@ -45,6 +45,9 @@ const router = useRouter();
   justify-content: space-between;
 }
 .nf-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-weight: 700;
   color: var(--c-title);
 }

@@ -10,7 +10,7 @@
       <div class="publish-layout">
         <div class="card form-card">
           <div class="form-head">
-            <h1>{{ isEdit ? '✏️ 编辑闲置' : '📦 发布闲置' }}</h1>
+            <h1><el-icon :size="22"><Edit v-if="isEdit" /><Plus v-else /></el-icon>{{ isEdit ? '编辑闲置' : '发布闲置' }}</h1>
             <p class="text-muted">{{ isEdit ? '修改商品信息后保存，买家将看到最新内容' : '把闲置好物的信息填完整，更容易被需要的同学看到' }}</p>
           </div>
 
@@ -24,7 +24,9 @@
             <div class="row-2">
               <el-form-item label="商品分类" prop="categoryId">
                 <el-select v-model="form.categoryId" placeholder="请选择分类" style="width: 100%">
-                  <el-option v-for="c in categories" :key="c.id" :label="`${c.icon} ${c.name}`" :value="c.id" />
+                  <el-option v-for="c in categories" :key="c.id" :label="c.name" :value="c.id">
+                    <span class="cat-option"><CategoryIcon :name="c.icon" :size="15" />{{ c.name }}</span>
+                  </el-option>
                 </el-select>
               </el-form-item>
               <el-form-item label="成色" prop="condition">
@@ -77,7 +79,7 @@
         </div>
 
         <aside class="tips-card card">
-          <h3>💡 发布小贴士</h3>
+          <h3><el-icon><InfoFilled /></el-icon>发布小贴士</h3>
           <ul>
             <li><b>真实描述</b>：如实说明使用痕迹和瑕疵，减少沟通成本与纠纷。</li>
             <li><b>图片清晰</b>：在光线充足的地方拍摄整体图和细节图，第一张作封面。</li>
@@ -103,6 +105,7 @@ import * as api from '../../api';
 import { useUserStore } from '../../stores/user';
 import { CONDITION_LIST } from '../../utils/format';
 import ImageUpload from '../../components/ImageUpload.vue';
+import CategoryIcon from '../../components/CategoryIcon.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -257,6 +260,17 @@ onMounted(async () => {
 }
 .form-head h1 {
   font-size: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.form-head h1 .el-icon {
+  color: var(--c-primary);
+}
+.cat-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 .form-head p {
   margin-top: 4px;
@@ -281,6 +295,12 @@ onMounted(async () => {
 .tips-card h3 {
   font-size: 16px;
   margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tips-card h3 .el-icon {
+  color: var(--c-accent);
 }
 .tips-card ul {
   display: flex;

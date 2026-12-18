@@ -39,6 +39,7 @@
             <template #default="{ row }"><img :src="fileUrl(row.image)" :alt="row.title" class="banner-img" /></template>
           </el-table-column>
           <el-table-column prop="title" label="标题" min-width="150" />
+          <el-table-column prop="subtitle" label="副标题" min-width="200" show-overflow-tooltip />
           <el-table-column label="关联商品" min-width="150">
             <template #default="{ row }">
               <span v-if="row.product_id">商品 ID：{{ row.product_id }}</span>
@@ -77,6 +78,9 @@
       <el-form ref="bannerRef" :model="bannerForm" :rules="bannerRules" label-position="top">
         <el-form-item label="轮播标题" prop="title">
           <el-input v-model="bannerForm.title" maxlength="30" show-word-limit placeholder="请输入轮播标题" />
+        </el-form-item>
+        <el-form-item label="副标题（选填，显示在标题下方）" prop="subtitle">
+          <el-input v-model="bannerForm.subtitle" maxlength="60" show-word-limit placeholder="例如：让闲置好物遇见新主人，低至 3 折起" />
         </el-form-item>
         <el-form-item label="轮播图片" prop="image">
           <div class="banner-upload" v-loading="uploading">
@@ -127,7 +131,7 @@ const noticeRules = {
 
 const bannerVisible = ref(false);
 const bannerRef = ref();
-const bannerForm = reactive({ id: null, title: '', image: '', productId: '', sort: 10 });
+const bannerForm = reactive({ id: null, title: '', subtitle: '', image: '', productId: '', sort: 10 });
 const bannerRules = {
   title: [{ required: true, message: '请输入轮播标题', trigger: 'blur' }],
   image: [{ required: true, message: '请上传轮播图片', trigger: 'change' }]
@@ -201,8 +205,8 @@ async function removeNotice(row) {
 
 /* ---------- 轮播图 ---------- */
 function openBanner(row) {
-  if (row) Object.assign(bannerForm, { id: row.id, title: row.title, image: row.image, productId: row.product_id ? String(row.product_id) : '', sort: row.sort });
-  else Object.assign(bannerForm, { id: null, title: '', image: '', productId: '', sort: (banners.value.length + 1) * 10 });
+  if (row) Object.assign(bannerForm, { id: row.id, title: row.title, subtitle: row.subtitle || '', image: row.image, productId: row.product_id ? String(row.product_id) : '', sort: row.sort });
+  else Object.assign(bannerForm, { id: null, title: '', subtitle: '', image: '', productId: '', sort: (banners.value.length + 1) * 10 });
   bannerVisible.value = true;
   bannerRef.value?.clearValidate();
 }
@@ -243,6 +247,7 @@ async function saveBanner() {
   try {
     const payload = {
       title: bannerForm.title.trim(),
+      subtitle: bannerForm.subtitle.trim(),
       image: bannerForm.image,
       productId: bannerForm.productId ? Number(bannerForm.productId) : null,
       sort: Number(bannerForm.sort) || 0

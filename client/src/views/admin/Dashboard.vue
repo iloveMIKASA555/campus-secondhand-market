@@ -3,7 +3,7 @@
     <!-- 统计卡片 -->
     <div class="stat-cards">
       <div class="s-card" v-for="c in cards" :key="c.key">
-        <div class="s-icon" :style="{ background: c.bg, color: c.color }">{{ c.icon }}</div>
+        <div class="s-icon" :style="{ background: c.bg, color: c.color }"><el-icon :size="26"><component :is="c.icon" /></el-icon></div>
         <div class="s-info">
           <span class="s-label">{{ c.label }}</span>
           <strong class="s-value">{{ c.value }}</strong>
@@ -59,10 +59,10 @@ const PALETTE = ['#16A085', '#0EA5E9', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899
 const cards = computed(() => {
   const c = stats.cards || {};
   return [
-    { key: 'user', icon: '👥', label: '注册用户', value: c.userCount ?? 0, sub: '位在校同学', bg: '#e8f6f3', color: '#16a085' },
-    { key: 'product', icon: '🛍️', label: '在售商品', value: c.onSaleCount ?? 0, sub: `商品总数 ${c.productCount ?? 0} 件`, bg: '#fff3ea', color: '#ff8a3d' },
-    { key: 'order', icon: '📦', label: '累计订单', value: c.orderCount ?? 0, sub: `已完成 ${c.completedCount ?? 0} 笔`, bg: '#e0f2fe', color: '#0284c7' },
-    { key: 'amount', icon: '💰', label: '累计成交额', value: formatPrice(c.totalAmount ?? 0), sub: '已完成订单成交金额', bg: '#f3e8ff', color: '#7c3aed' }
+    { key: 'user', icon: 'User', label: '注册用户', value: c.userCount ?? 0, sub: '位在校同学', bg: '#e8f6f3', color: '#16a085' },
+    { key: 'product', icon: 'Goods', label: '在售商品', value: c.onSaleCount ?? 0, sub: `商品总数 ${c.productCount ?? 0} 件`, bg: '#fff3ea', color: '#ff8a3d' },
+    { key: 'order', icon: 'Tickets', label: '累计订单', value: c.orderCount ?? 0, sub: `已完成 ${c.completedCount ?? 0} 笔`, bg: '#e0f2fe', color: '#0284c7' },
+    { key: 'amount', icon: 'Wallet', label: '累计成交额', value: formatPrice(c.totalAmount ?? 0), sub: '已完成订单成交金额', bg: '#f3e8ff', color: '#7c3aed' }
   ];
 });
 
@@ -75,8 +75,9 @@ function initChart(el, option) {
 }
 
 function renderCharts() {
-  // 1. 分类饼图
+  // 1. 分类饼图（关闭入场/缩放动画，避免扇区标签在重绘瞬间错位）
   initChart(pieRef.value, {
+    animation: false,
     color: PALETTE,
     tooltip: { trigger: 'item', formatter: '{b}<br/>{c} 件（{d}%）' },
     legend: { bottom: 0, icon: 'circle', itemWidth: 10, itemHeight: 10, textStyle: { color: '#6b7280' } },
@@ -166,7 +167,8 @@ function renderCharts() {
 }
 
 function handleResize() {
-  charts.forEach((c) => c.resize());
+  // 缩放时关闭过渡动画，避免重绘过程中出现短暂的空图表
+  charts.forEach((c) => c.resize({ animation: { duration: 0 } }));
 }
 
 let initTimer = null;

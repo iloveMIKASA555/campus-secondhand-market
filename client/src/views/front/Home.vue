@@ -4,7 +4,7 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-text">
-          <span class="hero-badge">🌱 校园闲置 · 绿色循环 · 当面交易</span>
+          <span class="hero-badge"><i class="badge-dot"></i>校园闲置 · 绿色循环 · 当面交易</span>
           <h1>让闲置流动起来<br /><em>让好物遇见新主人</em></h1>
           <p class="hero-desc">教材书籍、数码好物、代步工具、生活用品……同学之间当面交易，省钱、环保、更放心</p>
           <div class="hero-search">
@@ -21,10 +21,10 @@
           </div>
         </div>
         <div class="hero-art hide-mobile" aria-hidden="true">
-          <div class="float-card c1"><span>📚</span><small>教材书籍</small></div>
-          <div class="float-card c2"><span>🚲</span><small>代步工具</small></div>
-          <div class="float-card c3"><span>🎧</span><small>数码好物</small></div>
-          <div class="float-card c4"><span>🎸</span><small>兴趣好物</small></div>
+          <div v-for="(p, i) in heroPhotos" :key="p.id" class="art-card" :class="`a${i + 1}`">
+            <img :src="fileUrl(p.cover)" :alt="p.title" />
+            <small>{{ p.category_name }}</small>
+          </div>
         </div>
       </div>
     </section>
@@ -35,6 +35,11 @@
         <el-carousel-item v-for="b in home.banners" :key="b.id">
           <div class="banner-item" @click="openBanner(b)">
             <img :src="fileUrl(b.image)" :alt="b.title" />
+            <div class="banner-overlay">
+              <h3>{{ b.title }}</h3>
+              <p v-if="b.subtitle">{{ b.subtitle }}</p>
+              <span class="banner-btn">立即逛逛<el-icon><ArrowRight /></el-icon></span>
+            </div>
           </div>
         </el-carousel-item>
       </el-carousel>
@@ -44,28 +49,28 @@
     <section class="container">
       <div class="stats-strip card" v-reveal>
         <div class="stat-item">
-          <div class="stat-icon">🛍️</div>
+          <div class="stat-icon"><el-icon :size="24"><Goods /></el-icon></div>
           <div>
             <strong><CountUp :value="home.stats.onSaleCount" /></strong>
             <span>件在售闲置</span>
           </div>
         </div>
         <div class="stat-item">
-          <div class="stat-icon">👥</div>
+          <div class="stat-icon"><el-icon :size="24"><User /></el-icon></div>
           <div>
             <strong><CountUp :value="home.stats.userCount" /></strong>
             <span>位注册同学</span>
           </div>
         </div>
         <div class="stat-item">
-          <div class="stat-icon">🤝</div>
+          <div class="stat-icon"><el-icon :size="24"><CircleCheck /></el-icon></div>
           <div>
             <strong><CountUp :value="home.stats.completedCount" /></strong>
             <span>笔成功交易</span>
           </div>
         </div>
         <div class="stat-item stat-cta">
-          <el-button type="primary" size="large" round @click="router.push('/publish')">➕ 发布我的闲置</el-button>
+          <el-button type="primary" size="large" round @click="router.push('/publish')"><el-icon style="margin-right: 5px"><Plus /></el-icon>发布我的闲置</el-button>
         </div>
       </div>
     </section>
@@ -75,7 +80,7 @@
       <SectionTitle title="闲置分类" subtitle="按分类快速找到心仪好物" to="/products" more-text="查看全部闲置" />
       <div class="category-grid" v-reveal>
         <router-link v-for="c in home.categories" :key="c.id" :to="{ path: '/products', query: { categoryId: c.id } }" class="category-item">
-          <span class="category-icon">{{ c.icon }}</span>
+          <span class="category-icon"><CategoryIcon :name="c.icon" :size="26" /></span>
           <span class="category-name">{{ c.name }}</span>
           <span class="category-count">{{ c.product_count }} 件在售</span>
         </router-link>
@@ -98,9 +103,9 @@
     <section class="video-section">
       <div class="container video-inner">
         <div class="video-text" v-reveal>
-          <span class="pill">🎬 平台指南</span>
-          <h2>一分钟了解<br />校园二手交易流程</h2>
-          <p>从发布闲置到确认完成，四步完成一次安心的校内交易。观看视频，快速上手平台的全部玩法。</p>
+          <span class="pill">校园短片</span>
+          <h2>让闲置流动起来<br />四步完成一次校园交易</h2>
+          <p>看一段短片，感受校园里绿色循环的生活方式；下方四步带你快速了解从发布闲置到确认完成的完整流程。</p>
           <ol class="steps">
             <li><b>01</b><div><strong>发布闲置</strong><span>拍照上传，填写成色与价格</span></div></li>
             <li><b>02</b><div><strong>留言沟通</strong><span>留言提问，卖家在线回复</span></div></li>
@@ -109,11 +114,11 @@
           </ol>
         </div>
         <div class="video-box" v-reveal="{ delay: 120 }">
-          <video controls preload="metadata" poster="/video/poster.svg" playsinline>
+          <video controls preload="metadata" poster="/video/poster.jpg" playsinline>
             <source src="/video/guide.mp4" type="video/mp4" />
             您的浏览器不支持 HTML5 视频播放。
           </video>
-          <p class="video-caption">▶ 平台使用指南视频（示例素材，CC0 公共领域）</p>
+          <p class="video-caption">示例视频素材（CC0 公共领域），仅用于课程演示</p>
         </div>
       </div>
     </section>
@@ -153,14 +158,14 @@
           <h3>宿舍里是不是也有用不上的好物？</h3>
           <p>一键发布闲置，让它遇见真正需要的新主人，还能回血一笔生活费。</p>
         </div>
-        <el-button type="warning" size="large" round @click="router.push('/publish')">立即发布闲置 →</el-button>
+        <el-button type="warning" size="large" round @click="router.push('/publish')">立即发布闲置<el-icon style="margin-left: 4px"><ArrowRight /></el-icon></el-button>
       </div>
     </section>
   </div>
 </template>
 
 <script setup>
-import { ref, reactive, onMounted, onBeforeUnmount } from 'vue';
+import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue';
 import { useRouter } from 'vue-router';
 import { getHome } from '../../api';
 import { fileUrl } from '../../api/request';
@@ -169,6 +174,7 @@ import ProductCard from '../../components/ProductCard.vue';
 import SectionTitle from '../../components/SectionTitle.vue';
 import EmptyState from '../../components/EmptyState.vue';
 import CountUp from '../../components/CountUp.vue';
+import CategoryIcon from '../../components/CategoryIcon.vue';
 
 const router = useRouter();
 const keyword = ref('');
@@ -184,6 +190,9 @@ const home = reactive({
   notices: [],
   stats: { onSaleCount: 0, userCount: 0, completedCount: 0 }
 });
+
+/** 头图右侧的实拍商品照片拼贴：取首页热门商品的前 4 件 */
+const heroPhotos = computed(() => home.hot.slice(0, 4));
 
 function onResize() {
   carouselHeight.value = window.innerWidth < 768 ? 170 : 340;
@@ -232,13 +241,22 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
   max-width: 640px;
 }
 .hero-badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 5px 14px;
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.22);
   font-size: 13px;
   margin-bottom: 18px;
+}
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5eead4;
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.25);
 }
 .hero h1 {
   color: #fff;
@@ -293,59 +311,59 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
 }
 .hero-art {
   position: relative;
-  width: 340px;
-  height: 260px;
+  width: 380px;
+  height: 290px;
   flex-shrink: 0;
 }
-.float-card {
+.art-card {
   position: absolute;
-  width: 108px;
-  height: 112px;
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.18);
-  animation: floaty 4.5s ease-in-out infinite;
+  width: 156px;
+  padding: 6px 6px 5px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 18px 36px rgba(3, 30, 26, 0.28);
+  transition: transform 0.3s ease;
 }
-.float-card span {
-  font-size: 40px;
+.art-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 9px;
+  display: block;
+  background: #dfe9e7;
 }
-.float-card small {
-  color: #0f766e;
-  font-weight: 600;
+.art-card small {
+  display: block;
+  text-align: center;
   font-size: 12px;
+  font-weight: 600;
+  color: #0f766e;
+  padding-top: 4px;
+  line-height: 1.4;
 }
-.c1 {
-  top: 8px;
-  left: 18px;
+.art-card:hover {
+  z-index: 2;
+  transform: scale(1.04) rotate(0deg);
 }
-.c2 {
-  top: 128px;
+.art-card.a1 {
+  top: 0;
+  left: 8px;
+  transform: rotate(-5deg);
+}
+.art-card.a2 {
+  top: 24px;
+  right: 0;
+  transform: rotate(4deg);
+}
+.art-card.a3 {
+  bottom: 0;
   left: 0;
-  animation-delay: 0.6s;
+  transform: rotate(3deg);
 }
-.c3 {
-  top: 20px;
-  right: 22px;
-  animation-delay: 1.1s;
-}
-.c4 {
-  top: 132px;
-  right: 8px;
-  animation-delay: 1.6s;
-}
-@keyframes floaty {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
+.art-card.a4 {
+  bottom: 6px;
+  right: 26px;
+  transform: rotate(-3deg);
 }
 
 /* ---------- 轮播 ---------- */
@@ -360,14 +378,63 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
   box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16);
 }
 .banner-item {
+  position: relative;
   width: 100%;
   height: 100%;
   cursor: pointer;
+  overflow: hidden;
 }
 .banner-item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+  transition: transform 6s ease;
+}
+.banner-item:hover img {
+  transform: scale(1.04);
+}
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-left: 56px;
+  background: linear-gradient(90deg, rgba(6, 32, 28, 0.84) 0%, rgba(6, 32, 28, 0.58) 36%, rgba(6, 32, 28, 0.05) 68%);
+  color: #fff;
+}
+.banner-overlay h3 {
+  color: #fff;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+.banner-overlay p {
+  margin-top: 10px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 460px;
+  line-height: 1.6;
+}
+.banner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 20px;
+  padding: 8px 20px;
+  border-radius: 22px;
+  background: #fff;
+  color: #0f7d68;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s;
+}
+.banner-item:hover .banner-btn {
+  transform: translateX(3px);
 }
 
 /* ---------- 数据条 ---------- */
@@ -390,6 +457,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
   height: 46px;
   border-radius: 14px;
   background: var(--c-primary-light);
+  color: var(--c-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -437,6 +505,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
   height: 52px;
   border-radius: 16px;
   background: linear-gradient(135deg, #e8f6f3, #d3efe8);
+  color: var(--c-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -643,6 +712,27 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
   }
   .steps {
     grid-template-columns: 1fr;
+  }
+  .banner-overlay {
+    padding-left: 18px;
+  }
+  .banner-overlay h3 {
+    font-size: 19px;
+  }
+  .banner-overlay p {
+    font-size: 12px;
+    margin-top: 4px;
+    max-width: 230px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .banner-btn {
+    margin-top: 10px;
+    padding: 5px 14px;
+    font-size: 12px;
   }
   .video-text h2 {
     font-size: 24px;

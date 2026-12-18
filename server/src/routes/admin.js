@@ -180,7 +180,7 @@ router.delete('/products/:id', (req, res) => {
 // POST /api/admin/categories  { name, icon, sort }
 router.post('/categories', (req, res) => {
   const name = String(req.body?.name || '').trim();
-  const icon = String(req.body?.icon || '📦').trim().slice(0, 8) || '📦';
+  const icon = String(req.body?.icon || 'CollectionTag').trim().slice(0, 20) || 'CollectionTag';
   const sort = Number(req.body?.sort) || 0;
   if (!name || name.length > 10) throw new HttpError(400, '分类名称不能为空且不超过 10 个字');
   if (db.prepare('SELECT id FROM categories WHERE name = ?').get(name)) throw new HttpError(400, '分类名称已存在');
@@ -194,7 +194,7 @@ router.put('/categories/:id', (req, res) => {
   const cat = db.prepare('SELECT * FROM categories WHERE id = ?').get(id);
   if (!cat) throw new HttpError(404, '分类不存在');
   const name = String(req.body?.name || '').trim();
-  const icon = String(req.body?.icon || cat.icon).trim().slice(0, 8) || '📦';
+  const icon = String(req.body?.icon || cat.icon).trim().slice(0, 20) || 'CollectionTag';
   const sort = Number.isFinite(Number(req.body?.sort)) ? Number(req.body.sort) : cat.sort;
   if (!name || name.length > 10) throw new HttpError(400, '分类名称不能为空且不超过 10 个字');
   const dup = db.prepare('SELECT id FROM categories WHERE name = ? AND id != ?').get(name, id);
@@ -297,6 +297,7 @@ router.get('/banners', (req, res) => {
 
 function validateBanner(body) {
   const title = String(body?.title || '').trim();
+  const subtitle = String(body?.subtitle || '').trim().slice(0, 60);
   const image = String(body?.image || '').trim();
   const sort = Number(body?.sort) || 0;
   let productId = body?.productId ? Number(body.productId) : null;
@@ -306,12 +307,12 @@ function validateBanner(body) {
     const p = db.prepare('SELECT id FROM products WHERE id = ?').get(productId);
     if (!p) productId = null;
   }
-  return { title, image, sort, productId };
+  return { title, subtitle, image, sort, productId };
 }
 
 router.post('/banners', (req, res) => {
   const b = validateBanner(req.body);
-  const info = db.prepare('INSERT INTO banners (title, image, product_id, sort) VALUES (?, ?, ?, ?)').run(b.title, b.image, b.productId, b.sort);
+  const info = db.prepare('INSERT INTO banners (title, subtitle, image, product_id, sort) VALUES (?, ?, ?, ?, ?)').run(b.title, b.subtitle, b.image, b.productId, b.sort);
   ok(res, db.prepare('SELECT * FROM banners WHERE id = ?').get(Number(info.lastInsertRowid)), '轮播图已添加', 201);
 });
 
@@ -319,7 +320,7 @@ router.put('/banners/:id', (req, res) => {
   const id = Number(req.params.id);
   if (!db.prepare('SELECT id FROM banners WHERE id = ?').get(id)) throw new HttpError(404, '轮播图不存在');
   const b = validateBanner(req.body);
-  db.prepare('UPDATE banners SET title = ?, image = ?, product_id = ?, sort = ? WHERE id = ?').run(b.title, b.image, b.productId, b.sort, id);
+  db.prepare('UPDATE banners SET title = ?, subtitle = ?, image = ?, product_id = ?, sort = ? WHERE id = ?').run(b.title, b.subtitle, b.image, b.productId, b.sort, id);
   ok(res, db.prepare('SELECT * FROM banners WHERE id = ?').get(id), '轮播图已更新');
 });
 

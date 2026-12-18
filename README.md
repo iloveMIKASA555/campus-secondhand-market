@@ -84,7 +84,7 @@ npm start
 │       ├── utils/              # 格式化与状态映射
 │       └── views/              # front / user / admin 页面
 ├── server/                     # 后端 Express + SQLite
-│   ├── seed-assets/            # 代码生成的演示 SVG 素材
+│   ├── seed-assets/            # 演示实拍图片（来源见 SOURCES.md）与生成的头像 SVG
 │   └── src/
 │       ├── app.js              # 应用入口（中间件、路由、静态托管、错误处理）
 │       ├── server.js           # 启动入口（空库自动初始化）
@@ -147,4 +147,8 @@ npm start
 ## 七、开发过程说明
 
 - 使用 Git 管理，提交信息遵循 `chore:/feat:/docs:/fix:` 等规范；仓库保留了从项目初始化 → 后端完成 → 前端完成 → 文档与测试的真实提交记录。
-- 素材说明：首页视频为 MDN 提供的 CC0 公共领域示例视频（`client/public/video/guide.mp4`）；商品图、头像、轮播图、视频封面均由 `server/src/gen-assets.js` 代码生成，不依赖外网与第三方版权素材。
+- 素材说明：
+  - 商品图片（31 件商品共 57 张）、首页轮播图（3 张）、视频封面（1 张）均为实拍照片，来自免费图库 **Pixabay**（Pixabay Content License，可免费使用），已下载到本地 `server/seed-assets/`，逐张来源地址见 [`server/seed-assets/SOURCES.md`](server/seed-assets/SOURCES.md)；
+  - 首页视频为 MDN 提供的 CC0 公共领域示例短片（`client/public/video/guide.mp4`）；
+  - 用户头像为 `server/src/gen-assets.js` 生成的姓氏首字 SVG；
+  - 界面图标统一使用 Element Plus 线性图标（不使用 Emoji 充当图片或图标）。

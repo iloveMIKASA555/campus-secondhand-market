@@ -3,7 +3,7 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <div class="brand-line">
-          <span class="brand-icon">♻️</span>
+          <span class="brand-icon"><el-icon :size="22"><PriceTag /></el-icon></span>
           <strong>校园二手市场销售系统</strong>
         </div>
         <p>让闲置流动起来，让好物遇见新主人。<br />面向在校学生的闲置物品交易平台，倡导绿色低碳的校园生活方式。</p>
@@ -61,7 +61,13 @@ const year = new Date().getFullYear();
   margin-bottom: 12px;
 }
 .brand-icon {
-  font-size: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
 }
 .footer-brand p {
   font-size: 13px;

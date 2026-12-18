@@ -155,7 +155,7 @@
               </div>
             </div>
           </div>
-          <EmptyState v-else icon="💬" text="还没有留言，来问第一个问题吧" />
+          <EmptyState v-else icon="ChatDotRound" text="还没有留言，来问第一个问题吧" />
         </div>
 
         <!-- 相关推荐 -->
@@ -170,7 +170,7 @@
         <el-image-viewer v-if="viewerVisible" :url-list="imageUrls" :initial-index="activeIndex" teleported @close="viewerVisible = false" />
       </template>
 
-      <EmptyState v-else-if="!loading" icon="😢" text="商品不存在或已被删除">
+      <EmptyState v-else-if="!loading" icon="Warning" text="商品不存在或已被删除">
         <el-button type="primary" round @click="router.push('/products')">去逛逛其他闲置</el-button>
       </EmptyState>
     </div>

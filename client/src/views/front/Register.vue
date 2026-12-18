@@ -3,20 +3,20 @@
     <div class="auth-card">
       <div class="auth-brand hide-mobile">
         <router-link to="/" class="brand-logo">
-          <span class="logo-icon">♻️</span>
+          <span class="logo-icon"><el-icon :size="18"><PriceTag /></el-icon></span>
           <span>校园二手市场销售系统</span>
         </router-link>
-        <h2>加入我们 🌱</h2>
+        <h2>加入我们</h2>
         <p>注册一个账号，既是买家也是卖家，让宿舍里的闲置遇见真正需要它的同学。</p>
         <ul class="brand-points">
-          <li><span>📦</span>一键发布闲置，图片最多 5 张</li>
-          <li><span>🔍</span>按关键词、分类、价格、成色搜索</li>
-          <li><span>🤝</span>在线下单锁定商品，当面交易更安心</li>
+          <li><span><el-icon><Box /></el-icon></span>一键发布闲置，图片最多 5 张</li>
+          <li><span><el-icon><Search /></el-icon></span>按关键词、分类、价格、成色搜索</li>
+          <li><span><el-icon><CircleCheck /></el-icon></span>在线下单锁定商品，当面交易更安心</li>
         </ul>
       </div>
 
       <div class="auth-form">
-        <router-link to="/" class="back-home">← 返回首页</router-link>
+        <router-link to="/" class="back-home"><el-icon><ArrowLeft /></el-icon>返回首页</router-link>
         <h1>注册账号</h1>
         <p class="sub text-muted">已有账号？<router-link :to="{ path: '/login', query: route.query }" class="link">直接登录</router-link></p>
 
@@ -188,6 +188,7 @@ onMounted(loadCaptcha);
   display: flex;
   align-items: center;
   justify-content: center;
+  color: #fff;
 }
 .auth-brand h2 {
   color: #fff;
@@ -229,6 +230,9 @@ onMounted(loadCaptcha);
   flex-direction: column;
 }
 .back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 13px;
   color: var(--c-muted);
   margin-bottom: 12px;

@@ -3,7 +3,7 @@
     <!-- 侧边栏（桌面端） -->
     <aside class="admin-aside hide-mobile">
       <router-link to="/admin/dashboard" class="admin-logo">
-        <span class="logo-badge">⚙️</span>
+        <span class="logo-badge"><el-icon :size="20"><Setting /></el-icon></span>
         <div>
           <strong>管理后台</strong>
           <small>校园二手市场</small>

@@ -2,7 +2,7 @@
   <div class="card my-favorites">
     <div class="head">
       <h2>我的收藏 <small class="text-muted">（{{ list.length }}）</small></h2>
-      <el-button text type="primary" @click="router.push('/products')">去逛逛更多闲置 →</el-button>
+      <el-button text type="primary" @click="router.push('/products')">去逛逛更多闲置<el-icon style="margin-left: 2px"><ArrowRight /></el-icon></el-button>
     </div>
 
     <div v-loading="loading" class="content">
@@ -12,7 +12,7 @@
           <button class="remove-btn" title="取消收藏" @click="remove(p)"><el-icon><Close /></el-icon> 取消收藏</button>
         </div>
       </div>
-      <EmptyState v-else-if="!loading" icon="⭐" text="还没有收藏任何闲置" description="浏览商品时点击「收藏」，方便下次快速找到">
+      <EmptyState v-else-if="!loading" icon="Star" text="还没有收藏任何闲置" description="浏览商品时点击「收藏」，方便下次快速找到">
         <el-button type="primary" round @click="router.push('/products')">去逛逛</el-button>
       </EmptyState>
     </div>

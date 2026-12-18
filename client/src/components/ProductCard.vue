@@ -3,7 +3,7 @@
     <div class="pcard-img">
       <el-image :src="fileUrl(product.cover || product.images?.[0])" fit="cover" lazy class="pcard-image" :alt="product.title">
         <template #error>
-          <div class="img-fallback">🛍️</div>
+          <div class="img-fallback"><el-icon :size="40"><Picture /></el-icon></div>
         </template>
       </el-image>
       <span class="condition-tag">{{ product.condition }}</span>
@@ -72,8 +72,8 @@ defineProps({
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 44px;
   background: #eef2f1;
+  color: #a9bcb8;
 }
 .condition-tag {
   position: absolute;

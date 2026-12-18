@@ -8,7 +8,7 @@
     <div v-loading="loading" class="list">
       <div v-for="m in list" :key="m.id" class="msg-item" :class="{ unread: !m.is_read }" @click="handleClick(m)">
         <span class="dot" v-if="!m.is_read"></span>
-        <span class="msg-icon">{{ typeMap[m.type]?.icon || '🔔' }}</span>
+        <span class="msg-icon"><el-icon :size="18"><component :is="typeMap[m.type]?.icon || 'Bell'" /></el-icon></span>
         <div class="msg-body">
           <div class="msg-top">
             <el-tag size="small" effect="plain" round :type="typeMap[m.type]?.tag || 'info'">{{ typeMap[m.type]?.label || '通知' }}</el-tag>
@@ -16,10 +16,10 @@
           </div>
           <p class="msg-content">{{ m.content }}</p>
         </div>
-        <el-button v-if="m.link" text type="primary" size="small" class="go-btn" @click.stop="go(m)">查看 →</el-button>
+        <el-button v-if="m.link" text type="primary" size="small" class="go-btn" @click.stop="go(m)">查看<el-icon style="margin-left: 2px"><ArrowRight /></el-icon></el-button>
       </div>
 
-      <EmptyState v-if="!loading && !list.length" icon="🔔" text="暂时没有消息" description="订单状态变化、留言回复、商品审核结果都会在这里通知你" />
+      <EmptyState v-if="!loading && !list.length" icon="Bell" text="暂时没有消息" description="订单状态变化、留言回复、商品审核结果都会在这里通知你" />
     </div>
 
     <el-pagination v-if="total > pageSize" :current-page="page" :page-size="pageSize" :total="total" layout="prev, pager, next, total" background @current-change="(p) => { page = p; fetchList() }" />
@@ -39,10 +39,10 @@ const router = useRouter();
 const userStore = useUserStore();
 
 const typeMap = {
-  order: { icon: '📦', label: '订单', tag: 'warning' },
-  comment: { icon: '💬', label: '留言', tag: 'success' },
-  audit: { icon: '🛡️', label: '审核', tag: 'danger' },
-  system: { icon: '📢', label: '系统', tag: 'info' }
+  order: { icon: 'Tickets', label: '订单', tag: 'warning' },
+  comment: { icon: 'ChatDotRound', label: '留言', tag: 'success' },
+  audit: { icon: 'Warning', label: '审核', tag: 'danger' },
+  system: { icon: 'Bell', label: '系统', tag: 'info' }
 };
 
 const list = ref([]);
@@ -160,6 +160,7 @@ onMounted(fetchList);
   height: 38px;
   border-radius: 10px;
   background: #fff;
+  color: var(--c-primary);
   display: flex;
   align-items: center;
   justify-content: center;
