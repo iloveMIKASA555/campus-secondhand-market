@@ -43,6 +43,30 @@ body {
   line-height: 1.6;
   font-size: 14px;
   -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+/* 页面文字默认不可选中、不显示文本光标；只有输入框恢复文本选择与光标 */
+input,
+textarea,
+[contenteditable='true'] {
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: text;
+}
+
+a,
+button,
+label,
+summary,
+[role='button'],
+.el-select__wrapper,
+.el-dropdown,
+.el-menu-item,
+.el-tabs__item {
+  cursor: pointer;
 }
 
 a {
