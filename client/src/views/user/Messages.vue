@@ -75,7 +75,6 @@ async function markRead(m) {
     unread.value = Math.max(0, unread.value - 1);
     userStore.unread = Math.max(0, userStore.unread - 1);
   } catch {
-    /* 忽略 */
   }
 }
 
@@ -97,7 +96,6 @@ async function readAll() {
     userStore.unread = 0;
     ElMessage.success('已全部标为已读');
   } catch {
-    /* 已提示 */
   }
 }
 

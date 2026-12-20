@@ -43,7 +43,6 @@ export const useUserStore = defineStore('user', {
         const data = await api.getMessages({ page: 1, pageSize: 1 });
         this.unread = data.unread;
       } catch {
-        /* 忽略未读数量获取失败 */
       }
     },
     logout() {

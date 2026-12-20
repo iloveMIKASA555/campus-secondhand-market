@@ -48,7 +48,6 @@ async function remove(p) {
     ElMessage.success('已取消收藏');
     list.value = list.value.filter((x) => x.id !== p.id);
   } catch {
-    /* 已提示 */
   }
 }
 

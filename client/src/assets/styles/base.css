@@ -1,27 +1,22 @@
-/* ================= 全局样式：变量 / 重置 / 通用类 ================= */
 :root {
-  /* 品牌色 */
   --c-primary: #16a085;
   --c-primary-dark: #0f7d68;
   --c-primary-light: #e8f6f3;
   --c-accent: #ff8a3d;
   --c-accent-dark: #f06a1a;
   --c-accent-light: #fff3ea;
-  /* 中性色 */
   --c-title: #1f2937;
   --c-text: #374151;
   --c-muted: #6b7280;
   --c-border: #e5e7eb;
   --c-bg: #f5f7f8;
   --c-card: #ffffff;
-  /* 尺寸 */
   --radius: 12px;
   --radius-sm: 8px;
   --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
   --shadow-hover: 0 12px 28px rgba(15, 23, 42, 0.12);
   --header-h: 64px;
 
-  /* Element Plus 主题色覆盖 */
   --el-color-primary: #16a085;
   --el-color-primary-light-3: #4db8a1;
   --el-color-primary-light-5: #7fcdbc;
@@ -77,7 +72,6 @@ h4 {
   line-height: 1.3;
 }
 
-/* ---------- 布局工具 ---------- */
 .container {
   width: 100%;
   max-width: 1200px;
@@ -125,7 +119,6 @@ h4 {
   -webkit-box-orient: vertical;
 }
 
-/* ---------- 滚动渐入动效（v-reveal 指令） ---------- */
 .reveal {
   opacity: 0;
   transform: translateY(28px);
@@ -144,7 +137,6 @@ h4 {
   }
 }
 
-/* ---------- 页面切换过渡 ---------- */
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.18s ease;
@@ -154,7 +146,6 @@ h4 {
   opacity: 0;
 }
 
-/* ---------- 商品网格 ---------- */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -177,7 +168,6 @@ h4 {
   }
 }
 
-/* ---------- 响应式辅助 ---------- */
 .hide-mobile {
   display: initial;
 }
@@ -202,7 +192,6 @@ h4 {
   }
 }
 
-/* ---------- Element Plus 细节微调 ---------- */
 .el-button--primary {
   --el-button-bg-color: var(--c-primary);
   --el-button-border-color: var(--c-primary);

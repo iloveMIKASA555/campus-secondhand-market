@@ -149,7 +149,6 @@ async function cancel(row) {
     detailVisible.value = false;
     fetchList();
   } catch {
-    /* 已提示 */
   }
 }
 

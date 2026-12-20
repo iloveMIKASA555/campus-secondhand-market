@@ -1,12 +1,9 @@
 import axios from 'axios';
 import { ElMessage } from 'element-plus';
 
-/** 后端接口前缀：开发环境走 Vite 代理 /api；线上通过 VITE_API_BASE 指定后端地址 */
 export const API_BASE = import.meta.env.VITE_API_BASE || '/api';
-/** 图片等静态资源前缀：本地为空（同源代理）；线上为后端域名 */
 export const STATIC_BASE = import.meta.env.VITE_STATIC_BASE || '';
 
-/** 把后端返回的相对路径（/uploads/xx.svg）拼成可访问地址 */
 export function fileUrl(path) {
   if (!path) return '';
   if (/^(https?:|data:|blob:)/.test(path)) return path;

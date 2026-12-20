@@ -9,16 +9,14 @@
           <el-breadcrumb-item>{{ product.title }}</el-breadcrumb-item>
         </el-breadcrumb>
 
-        <!-- 商品主信息 -->
         <div class="detail-main card">
-          <!-- 左侧图片画廊 -->
           <div class="gallery">
             <div class="gallery-main">
               <img :src="fileUrl(currentImage)" :alt="product.title" @click="viewerVisible = true" />
               <span v-if="imageUrls.length > 1" class="gallery-counter">{{ activeIndex + 1 }} / {{ imageUrls.length }}</span>
               <template v-if="imageUrls.length > 1">
-                <button class="gallery-arrow left" aria-label="上一张" @click="prevImage"><el-icon><ArrowLeft /></el-icon></button>
-                <button class="gallery-arrow right" aria-label="下一张" @click="nextImage"><el-icon><ArrowRight /></el-icon></button>
+                <button class="gallery-arrow left" @click="prevImage"><el-icon><ArrowLeft /></el-icon></button>
+                <button class="gallery-arrow right" @click="nextImage"><el-icon><ArrowRight /></el-icon></button>
               </template>
             </div>
             <div v-if="imageUrls.length > 1" class="gallery-thumbs">
@@ -28,7 +26,6 @@
             </div>
           </div>
 
-          <!-- 右侧信息 -->
           <div class="info">
             <el-alert v-if="product.status !== 'on_sale'" :type="statusAlert.type" :title="statusAlert.title" :closable="false" show-icon class="status-alert" />
 
@@ -73,7 +70,6 @@
             <p v-if="isOwner" class="own-tip text-muted">这是你发布的商品，可在「个人中心 - 我的发布」中管理上下架</p>
             <p v-else-if="product.status !== 'on_sale'" class="own-tip text-muted">{{ statusAlert.title }}</p>
 
-            <!-- 卖家卡片 -->
             <div class="seller-card">
               <el-avatar :size="48" :src="fileUrl(seller.avatar)">{{ seller.nickname?.slice(0, 1) }}</el-avatar>
               <div class="seller-info">
@@ -86,13 +82,11 @@
           </div>
         </div>
 
-        <!-- 商品描述 -->
         <div class="card block" v-reveal>
           <h3 class="block-title">商品描述</h3>
           <p class="desc-text">{{ product.description }}</p>
         </div>
 
-        <!-- 留言问答 -->
         <div class="card block" v-reveal>
           <h3 class="block-title">留言问答 <small class="text-muted">（{{ comments.length }}）</small></h3>
 
@@ -126,7 +120,6 @@
                   <el-button v-if="canDelete(c)" text size="small" type="danger" @click="removeComment(c)">删除</el-button>
                 </div>
 
-                <!-- 回复列表 -->
                 <div v-if="repliesOf(c.id).length" class="reply-list">
                   <div v-for="r in repliesOf(c.id)" :key="r.id" class="reply-item">
                     <el-avatar :size="26" :src="fileUrl(r.avatar)">{{ r.nickname?.slice(0, 1) }}</el-avatar>
@@ -146,7 +139,6 @@
                   </div>
                 </div>
 
-                <!-- 回复输入框 -->
                 <div v-if="replyingId === c.id || replyingToParent === c.id" class="reply-form">
                   <el-input v-model="replyContent" :placeholder="`回复 ${c.nickname}：`" maxlength="300" @keyup.enter="submitReply(c.id)" />
                   <el-button type="primary" :loading="posting" @click="submitReply(c.id)">回复</el-button>
@@ -158,7 +150,6 @@
           <EmptyState v-else icon="ChatDotRound" text="还没有留言，来问第一个问题吧" />
         </div>
 
-        <!-- 相关推荐 -->
         <div v-if="related.length" class="block" v-reveal>
           <SectionTitle title="相关推荐" subtitle="同类闲置好物" :to="{ path: '/products', query: { categoryId: product.category_id } }" />
           <div class="product-grid">
@@ -166,7 +157,6 @@
           </div>
         </div>
 
-        <!-- 大图预览 -->
         <el-image-viewer v-if="viewerVisible" :url-list="imageUrls" :initial-index="activeIndex" teleported @close="viewerVisible = false" />
       </template>
 
@@ -175,7 +165,6 @@
       </EmptyState>
     </div>
 
-    <!-- 下单弹窗 -->
     <el-dialog v-model="buyVisible" title="确认下单" width="480px" :close-on-click-modal="false" class="buy-dialog">
       <div v-if="product" class="buy-product">
         <img :src="fileUrl(product.cover)" :alt="product.title" />
@@ -325,7 +314,6 @@ async function toggleFavorite() {
       favorited.value = true;
     }
   } catch {
-    /* 已由拦截器提示 */
   }
 }
 
@@ -362,7 +350,6 @@ async function submitComment(parentId) {
     ElMessage.success(parentId ? '回复成功' : '留言成功');
     await loadComments(product.value.id);
   } catch {
-    /* 已提示 */
   } finally {
     posting.value = false;
   }
@@ -392,7 +379,6 @@ async function submitReply(topId) {
     ElMessage.success('回复成功');
     await loadComments(product.value.id);
   } catch {
-    /* 已提示 */
   } finally {
     posting.value = false;
   }
@@ -409,7 +395,6 @@ async function removeComment(c) {
     ElMessage.success('已删除');
     await loadComments(product.value.id);
   } catch {
-    /* 已提示 */
   }
 }
 
@@ -438,7 +423,6 @@ onBeforeUnmount(() => {
   gap: 32px;
   padding: 24px;
 }
-/* 画廊 */
 .gallery-main {
   position: relative;
   border-radius: 14px;
@@ -516,7 +500,6 @@ onBeforeUnmount(() => {
   opacity: 1;
 }
 
-/* 右侧信息 */
 .status-alert {
   margin-bottom: 12px;
 }
@@ -622,7 +605,6 @@ onBeforeUnmount(() => {
   margin-top: 14px;
 }
 
-/* 区块 */
 .block {
   margin-top: 18px;
 }
@@ -641,7 +623,6 @@ onBeforeUnmount(() => {
   color: var(--c-text);
 }
 
-/* 留言 */
 .comment-form {
   display: flex;
   gap: 12px;
@@ -740,7 +721,6 @@ onBeforeUnmount(() => {
   min-width: 180px;
 }
 
-/* 下单弹窗 */
 .buy-product {
   display: flex;
   gap: 12px;

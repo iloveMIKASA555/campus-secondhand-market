@@ -8,7 +8,6 @@
     </div>
 
     <el-tabs v-model="tab">
-      <!-- 公告 -->
       <el-tab-pane label="平台公告" name="notices">
         <div class="pane-toolbar">
           <el-button type="primary" round @click="openNotice()"><el-icon style="margin-right: 4px"><Plus /></el-icon>发布公告</el-button>
@@ -29,7 +28,6 @@
         </el-table>
       </el-tab-pane>
 
-      <!-- 轮播图 -->
       <el-tab-pane label="首页轮播图" name="banners">
         <div class="pane-toolbar">
           <el-button type="primary" round @click="openBanner()"><el-icon style="margin-right: 4px"><Plus /></el-icon>添加轮播图</el-button>
@@ -57,7 +55,6 @@
       </el-tab-pane>
     </el-tabs>
 
-    <!-- 公告弹窗 -->
     <el-dialog v-model="noticeVisible" :title="noticeForm.id ? '编辑公告' : '发布公告'" width="520px" :close-on-click-modal="false">
       <el-form ref="noticeRef" :model="noticeForm" :rules="noticeRules" label-position="top">
         <el-form-item label="公告标题" prop="title">
@@ -73,7 +70,6 @@
       </template>
     </el-dialog>
 
-    <!-- 轮播图弹窗 -->
     <el-dialog v-model="bannerVisible" :title="bannerForm.id ? '编辑轮播图' : '添加轮播图'" width="520px" :close-on-click-modal="false">
       <el-form ref="bannerRef" :model="bannerForm" :rules="bannerRules" label-position="top">
         <el-form-item label="轮播标题" prop="title">
@@ -159,7 +155,6 @@ async function fetchBanners() {
   }
 }
 
-/* ---------- 公告 ---------- */
 function openNotice(row) {
   if (row) Object.assign(noticeForm, { id: row.id, title: row.title, content: row.content });
   else Object.assign(noticeForm, { id: null, title: '', content: '' });
@@ -182,7 +177,6 @@ async function saveNotice() {
     noticeVisible.value = false;
     fetchNotices();
   } catch {
-    /* 已提示 */
   } finally {
     saving.value = false;
   }
@@ -199,11 +193,9 @@ async function removeNotice(row) {
     ElMessage.success('公告已删除');
     fetchNotices();
   } catch {
-    /* 已提示 */
   }
 }
 
-/* ---------- 轮播图 ---------- */
 function openBanner(row) {
   if (row) Object.assign(bannerForm, { id: row.id, title: row.title, subtitle: row.subtitle || '', image: row.image, productId: row.product_id ? String(row.product_id) : '', sort: row.sort });
   else Object.assign(bannerForm, { id: null, title: '', subtitle: '', image: '', productId: '', sort: (banners.value.length + 1) * 10 });
@@ -231,7 +223,6 @@ async function handleBannerUpload({ file }) {
     bannerForm.image = data.url;
     bannerRef.value?.validateField('image').catch(() => {});
   } catch {
-    /* 已提示 */
   } finally {
     uploading.value = false;
   }
@@ -258,7 +249,6 @@ async function saveBanner() {
     bannerVisible.value = false;
     fetchBanners();
   } catch {
-    /* 已提示 */
   } finally {
     saving.value = false;
   }
@@ -275,7 +265,6 @@ async function removeBanner(row) {
     ElMessage.success('轮播图已删除');
     fetchBanners();
   } catch {
-    /* 已提示 */
   }
 }
 

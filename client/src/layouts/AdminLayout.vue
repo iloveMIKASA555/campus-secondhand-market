@@ -1,6 +1,5 @@
 <template>
   <div class="admin-layout">
-    <!-- 侧边栏（桌面端） -->
     <aside class="admin-aside hide-mobile">
       <router-link to="/admin/dashboard" class="admin-logo">
         <span class="logo-badge"><el-icon :size="20"><Setting /></el-icon></span>
@@ -22,7 +21,6 @@
     <div class="admin-main">
       <header class="admin-header">
         <div class="header-left">
-          <!-- 移动端菜单 -->
           <el-dropdown class="only-mobile" trigger="click" @command="(p) => router.push(p)">
             <el-button text><el-icon :size="20"><Menu /></el-icon></el-button>
             <template #dropdown>

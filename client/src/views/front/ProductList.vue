@@ -14,7 +14,6 @@
         </div>
       </div>
 
-      <!-- 搜索与筛选 -->
       <div class="filter-card card">
         <div class="filter-row">
           <el-input v-model="filters.keyword" placeholder="搜索标题或描述，如：自行车、教材、耳机" clearable size="large" class="keyword-input" @keyup.enter="applyFilters">
@@ -57,7 +56,6 @@
         </div>
       </div>
 
-      <!-- 商品列表 -->
       <div v-loading="loading" class="list-body">
         <div v-if="loading" class="product-grid">
           <div v-for="i in 8" :key="i" class="card sk-card">
@@ -75,9 +73,7 @@
 
         <template v-else>
           <div v-if="list.length" class="product-grid">
-            <div v-for="(p, i) in list" :key="p.id" v-reveal="{ delay: (i % 4) * 60 }">
-              <ProductCard :product="p" />
-            </div>
+            <ProductCard v-for="(p, i) in list" :key="p.id" v-reveal="{ delay: (i % 4) * 60 }" :product="p" />
           </div>
           <EmptyState v-else icon="Search" text="没有找到符合条件的闲置" description="换个关键词或放宽筛选条件试试吧">
             <el-button type="primary" round @click="resetFilters">清空筛选条件</el-button>
@@ -156,7 +152,6 @@ function buildQuery(p = 1) {
   return q;
 }
 
-/** 把筛选条件写入 URL，由 watch(route.query) 统一触发查询（刷新/分享后条件不丢失） */
 function applyFilters() {
   if (filters.minPrice !== '' && filters.maxPrice !== '' && Number(filters.minPrice) > Number(filters.maxPrice)) {
     ;[filters.minPrice, filters.maxPrice] = [filters.maxPrice, filters.minPrice];
@@ -238,7 +233,6 @@ onMounted(async () => {
   try {
     categories.value = await getCategories();
   } catch {
-    /* 忽略 */
   }
   fetchList();
 });

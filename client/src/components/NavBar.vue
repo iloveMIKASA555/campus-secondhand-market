@@ -9,8 +9,7 @@
         </span>
       </router-link>
 
-      <!-- 桌面端导航 -->
-      <nav class="nav-links hide-mobile" aria-label="主导航">
+      <nav class="nav-links hide-mobile">
         <router-link to="/" class="nav-link" :class="{ active: route.path === '/' }">首页</router-link>
         <router-link to="/products" class="nav-link" :class="{ active: route.path.startsWith('/products') }">全部闲置</router-link>
         <router-link to="/publish" class="nav-link" :class="{ active: route.path === '/publish' }">发布闲置</router-link>
@@ -45,13 +44,12 @@
           <router-link to="/register" class="hide-mobile"><el-button type="primary" round>免费注册</el-button></router-link>
         </template>
 
-        <button class="icon-btn only-mobile" aria-label="打开菜单" @click="drawerVisible = true">
+        <button class="icon-btn only-mobile" @click="drawerVisible = true">
           <el-icon :size="22"><Menu /></el-icon>
         </button>
       </div>
     </div>
 
-    <!-- 移动端抽屉菜单 -->
     <el-drawer v-model="drawerVisible" direction="rtl" size="260px" :with-header="false">
       <div class="drawer-body">
         <div class="drawer-user">

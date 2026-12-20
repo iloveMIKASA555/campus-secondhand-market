@@ -123,7 +123,6 @@ async function toggle(row) {
     ElMessage.success(disabling ? '已禁用该用户' : '已启用该用户');
     fetchList();
   } catch {
-    /* 已提示 */
   }
 }
 

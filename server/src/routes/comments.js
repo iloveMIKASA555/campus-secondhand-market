@@ -6,7 +6,6 @@ const { notify } = require('../utils/notify');
 
 const router = express.Router();
 
-// GET /api/products/:id/comments  商品留言列表（扁平返回，前端按 parent_id 组装）
 router.get('/products/:id/comments', optionalAuth, (req, res) => {
   const productId = Number(req.params.id);
   const product = db.prepare('SELECT id, seller_id FROM products WHERE id = ?').get(productId);
@@ -24,7 +23,6 @@ router.get('/products/:id/comments', optionalAuth, (req, res) => {
   ok(res, rows);
 });
 
-// POST /api/products/:id/comments  发表留言 / 回复  { content, parentId? }
 router.post('/products/:id/comments', auth, (req, res) => {
   const productId = Number(req.params.id);
   const product = db.prepare('SELECT id, title, seller_id FROM products WHERE id = ?').get(productId);
@@ -62,7 +60,6 @@ router.post('/products/:id/comments', auth, (req, res) => {
   ok(res, { ...row, is_seller: row.user_id === product.seller_id }, '留言成功', 201);
 });
 
-// DELETE /api/comments/:id  删除留言（本人、商品卖家或管理员）
 router.delete('/comments/:id', auth, (req, res) => {
   const id = Number(req.params.id);
   const comment = db.prepare('SELECT * FROM comments WHERE id = ?').get(id);

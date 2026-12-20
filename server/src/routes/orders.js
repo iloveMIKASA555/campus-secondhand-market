@@ -21,8 +21,6 @@ function getOrderById(id) {
   return db.prepare(`${ORDER_SELECT} WHERE o.id = ?`).get(id);
 }
 
-/* ---------------- 创建订单（下单） ---------------- */
-// POST /api/orders  { productId, tradeType, remark }
 router.post('/', (req, res) => {
   const productId = Number(req.body?.productId);
   const tradeType = ['meet', 'pickup'].includes(req.body?.tradeType) ? req.body.tradeType : 'meet';
@@ -59,8 +57,6 @@ router.post('/', (req, res) => {
   ok(res, order, '下单成功，等待卖家确认', 201);
 });
 
-/* ---------------- 我的订单 ---------------- */
-// GET /api/orders?type=buy|sell&status=&page=&pageSize=
 router.get('/', (req, res) => {
   const { type = 'buy', status = '' } = req.query;
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
@@ -80,8 +76,6 @@ router.get('/', (req, res) => {
   ok(res, { list, total, page, pageSize });
 });
 
-/* ---------------- 卖家确认订单 ---------------- */
-// PUT /api/orders/:id/confirm
 router.put('/:id/confirm', (req, res) => {
   const order = transaction(() => {
     const o = db.prepare('SELECT * FROM orders WHERE id = ?').get(Number(req.params.id));
@@ -95,8 +89,6 @@ router.put('/:id/confirm', (req, res) => {
   ok(res, order, '已确认订单');
 });
 
-/* ---------------- 买家确认完成 ---------------- */
-// PUT /api/orders/:id/complete
 router.put('/:id/complete', (req, res) => {
   const order = transaction(() => {
     const o = db.prepare('SELECT * FROM orders WHERE id = ?').get(Number(req.params.id));
@@ -113,8 +105,6 @@ router.put('/:id/complete', (req, res) => {
   ok(res, order, '交易完成');
 });
 
-/* ---------------- 取消订单（买家或卖家） ---------------- */
-// PUT /api/orders/:id/cancel  { reason }
 router.put('/:id/cancel', (req, res) => {
   const reason = String(req.body?.reason || '').trim().slice(0, 100);
   const order = transaction(() => {
@@ -137,8 +127,6 @@ router.put('/:id/cancel', (req, res) => {
   ok(res, order, '订单已取消');
 });
 
-/* ---------------- 订单详情 ---------------- */
-// GET /api/orders/:id
 router.get('/:id', (req, res) => {
   const o = getOrderById(Number(req.params.id));
   if (!o) throw new HttpError(404, '订单不存在');

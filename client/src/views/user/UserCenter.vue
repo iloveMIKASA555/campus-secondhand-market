@@ -60,7 +60,6 @@ async function fetchTodo() {
     ]);
     todoCount.value = a.total + b.total;
   } catch {
-    /* 忽略 */
   }
 }
 

@@ -17,7 +17,6 @@ app.use(express.json({ limit: '1mb' }));
 app.use('/uploads/seed', express.static(config.SEED_ASSET_DIR, { maxAge: '7d' }));
 app.use('/uploads', express.static(config.UPLOAD_DIR, { maxAge: '7d' }));
 
-// 接口路由
 app.get('/api/health', (req, res) => res.json({ code: 0, message: 'ok', data: { status: 'up', time: new Date().toISOString() } }));
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/home', require('./routes/home'));
@@ -30,7 +29,6 @@ app.use('/api/orders', require('./routes/orders'));
 app.use('/api/admin', require('./routes/admin'));
 app.use('/api', require('./routes/comments'));
 
-// 未匹配的接口
 app.use('/api', (req, res, next) => next(new HttpError(404, '接口不存在')));
 
 // 生产/演示模式：若前端已构建，则由后端单进程托管前端页面（Hash 路由无需额外回退规则）
@@ -41,7 +39,6 @@ app.use((req, res, next) => {
   next();
 });
 
-// 统一错误处理
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
   if (err instanceof HttpError) return res.status(err.status).json({ code: err.status, message: err.message, data: null });

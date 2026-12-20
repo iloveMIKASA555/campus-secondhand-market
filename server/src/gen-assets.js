@@ -27,7 +27,6 @@ function writeIfMissing(file, content) {
   if (!fs.existsSync(file)) fs.writeFileSync(file, content, 'utf8');
 }
 
-/** 头像：200x200 圆形姓氏 */
 function avatarSvg(text, paletteIndex = 0) {
   const [c1, c2] = PALETTES[paletteIndex % PALETTES.length];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
@@ -37,7 +36,6 @@ function avatarSvg(text, paletteIndex = 0) {
 </svg>`;
 }
 
-/** 确保头像等基础资源存在（幂等） */
 function ensureSeedAssets() {
   fs.mkdirSync(config.SEED_ASSET_DIR, { recursive: true });
   writeIfMissing(path.join(config.SEED_ASSET_DIR, 'avatar-admin.svg'), avatarSvg('管', 7));

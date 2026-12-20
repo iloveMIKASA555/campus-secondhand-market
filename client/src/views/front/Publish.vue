@@ -218,7 +218,6 @@ async function submit() {
       router.push(`/products/${data.id}`);
     }
   } catch {
-    /* 已提示 */
   } finally {
     submitting.value = false;
   }
@@ -236,7 +235,6 @@ onMounted(async () => {
   try {
     categories.value = await api.getCategories();
   } catch {
-    /* 忽略 */
   }
   if (route.query.id) loadForEdit(route.query.id);
 });

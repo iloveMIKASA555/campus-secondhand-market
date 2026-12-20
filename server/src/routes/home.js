@@ -14,7 +14,6 @@ function parseProduct(row) {
   return { ...row, images };
 }
 
-// GET /api/home  首页聚合数据
 router.get('/', (req, res) => {
   const baseSelect = `
     SELECT p.*, c.name AS category_name, u.nickname AS seller_nickname, u.avatar AS seller_avatar

@@ -6,7 +6,6 @@ const { auth } = require('../middleware/auth');
 const router = express.Router();
 router.use(auth);
 
-// GET /api/favorites  我的收藏
 router.get('/', (req, res) => {
   const rows = db
     .prepare(
@@ -31,7 +30,6 @@ router.get('/', (req, res) => {
   ok(res, rows);
 });
 
-// POST /api/favorites/:productId  收藏
 router.post('/:productId', (req, res) => {
   const productId = Number(req.params.productId);
   const product = db.prepare('SELECT id FROM products WHERE id = ?').get(productId);
@@ -40,7 +38,6 @@ router.post('/:productId', (req, res) => {
   ok(res, { favorited: true }, '已加入收藏');
 });
 
-// DELETE /api/favorites/:productId  取消收藏
 router.delete('/:productId', (req, res) => {
   const productId = Number(req.params.productId);
   db.prepare('DELETE FROM favorites WHERE user_id = ? AND product_id = ?').run(req.user.id, productId);

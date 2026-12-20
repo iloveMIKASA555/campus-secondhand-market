@@ -1,4 +1,3 @@
-/** 业务异常：携带 HTTP 状态码，由统一错误中间件返回 */
 class HttpError extends Error {
   constructor(status, message) {
     super(message);
@@ -6,12 +5,10 @@ class HttpError extends Error {
   }
 }
 
-/** 统一成功响应 */
 function ok(res, data = null, message = 'ok', status = 200) {
   res.status(status).json({ code: 0, message, data });
 }
 
-/** 生成订单号：SH + 年月日时分秒 + 4 位随机数 */
 function genOrderNo() {
   const d = new Date();
   const pad = (n) => String(n).padStart(2, '0');
@@ -20,7 +17,6 @@ function genOrderNo() {
   return `SH${stamp}${rand}`;
 }
 
-/** 去掉用户对象中的敏感字段 */
 function safeUser(row) {
   if (!row) return null;
   const { password, ...rest } = row;

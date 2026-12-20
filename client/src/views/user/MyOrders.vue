@@ -12,7 +12,6 @@
       <el-tab-pane label="我卖出的" name="sell" />
     </el-tabs>
 
-    <!-- 待处理提醒：有需要当前用户操作的订单时置顶提示 -->
     <div v-if="type === 'buy' && todoConfirmed > 0" class="todo-banner">
       <div class="todo-icon"><el-icon :size="20"><Bell /></el-icon></div>
       <div class="todo-text">
@@ -115,7 +114,6 @@ const loading = ref(true);
 const todoConfirmed = ref(0);
 const todoPending = ref(0);
 
-/** 该订单是否正等待当前用户操作 */
 function isActionable(o) {
   return type.value === 'buy' ? o.status === 'confirmed' : o.status === 'pending';
 }
@@ -129,14 +127,12 @@ async function fetchTodoCounts() {
     todoConfirmed.value = confirmed.total;
     todoPending.value = pending.total;
   } catch {
-    /* 忽略 */
   }
 }
 
 // 请求序号：快速切换标签时丢弃过期请求的返回，避免旧数据覆盖新数据
 let reqSeq = 0;
 
-/** 立即清空旧列表并进入加载态（防止切换标签的瞬间用上一个标签的数据套用新标签的按钮规则） */
 function resetList() {
   reqSeq += 1;
   list.value = [];
@@ -166,7 +162,6 @@ function onFilterChange() {
   fetchTodoCounts();
 }
 
-/** 切换"我买到的 / 我卖出的"标签：清空筛选与旧列表，并同步到地址栏 ?type= */
 function onTabChange(name) {
   status.value = '';
   page.value = 1;
@@ -191,7 +186,6 @@ watch(
   }
 );
 
-/** 一键只看待处理的订单 */
 function showOnlyTodo() {
   status.value = type.value === 'buy' ? 'confirmed' : 'pending';
   onFilterChange();
@@ -268,7 +262,6 @@ onMounted(() => {
 .status-select {
   width: 150px;
 }
-/* 待处理提醒条 */
 .todo-banner {
   display: flex;
   align-items: center;

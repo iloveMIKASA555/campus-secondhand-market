@@ -6,7 +6,6 @@ const { auth } = require('../middleware/auth');
 const router = express.Router();
 router.use(auth);
 
-// GET /api/messages?page=&pageSize=
 router.get('/', (req, res) => {
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
   const pageSize = Math.min(50, Math.max(1, parseInt(req.query.pageSize, 10) || 8));
@@ -18,13 +17,11 @@ router.get('/', (req, res) => {
   ok(res, { list, total, unread, page, pageSize });
 });
 
-// PUT /api/messages/read-all
 router.put('/read-all', (req, res) => {
   db.prepare('UPDATE messages SET is_read = 1 WHERE user_id = ? AND is_read = 0').run(req.user.id);
   ok(res, null, '已全部标记为已读');
 });
 
-// PUT /api/messages/:id/read
 router.put('/:id/read', (req, res) => {
   const msg = db.prepare('SELECT * FROM messages WHERE id = ?').get(Number(req.params.id));
   if (!msg) throw new HttpError(404, '消息不存在');

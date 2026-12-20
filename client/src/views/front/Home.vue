@@ -1,6 +1,5 @@
 <template>
   <div class="home">
-    <!-- 顶部搜索区 -->
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-text">
@@ -20,7 +19,7 @@
             <a v-for="w in hotWords" :key="w" @click="goSearch(w)">{{ w }}</a>
           </div>
         </div>
-        <div class="hero-art hide-mobile" aria-hidden="true">
+        <div class="hero-art hide-mobile">
           <div v-for="(p, i) in heroPhotos" :key="p.id" class="art-card" :class="`a${i + 1}`">
             <img :src="fileUrl(p.cover)" :alt="p.title" />
             <small>{{ p.category_name }}</small>
@@ -29,7 +28,6 @@
       </div>
     </section>
 
-    <!-- 轮播图 -->
     <section class="container carousel-wrap">
       <el-carousel :height="carouselHeight" :interval="4500" arrow="hover" indicator-position="inside" class="banner-carousel">
         <el-carousel-item v-for="b in home.banners" :key="b.id">
@@ -45,7 +43,6 @@
       </el-carousel>
     </section>
 
-    <!-- 平台数据 -->
     <section class="container">
       <div class="stats-strip card" v-reveal>
         <div class="stat-item">
@@ -75,7 +72,6 @@
       </div>
     </section>
 
-    <!-- 分类导航 -->
     <section class="container section">
       <SectionTitle title="闲置分类" subtitle="按分类快速找到心仪好物" to="/products" more-text="查看全部闲置" />
       <div class="category-grid" v-reveal>
@@ -87,19 +83,15 @@
       </div>
     </section>
 
-    <!-- 热门闲置 -->
     <section class="container section">
       <SectionTitle title="热门闲置" subtitle="同学们都在看" :to="{ path: '/products', query: { sort: 'hot' } }" />
       <el-skeleton v-if="loading" :rows="5" animated />
       <div v-else-if="home.hot.length" class="product-grid">
-        <div v-for="(p, i) in home.hot" :key="p.id" v-reveal="{ delay: (i % 4) * 80 }">
-          <ProductCard :product="p" />
-        </div>
+        <ProductCard v-for="(p, i) in home.hot" :key="p.id" v-reveal="{ delay: (i % 4) * 80 }" :product="p" />
       </div>
       <EmptyState v-else text="还没有在售的闲置，快来发布第一件吧" />
     </section>
 
-    <!-- 视频介绍 + 交易流程 -->
     <section class="video-section">
       <div class="container video-inner">
         <div class="video-text" v-reveal>
@@ -122,19 +114,15 @@
       </div>
     </section>
 
-    <!-- 最新发布 -->
     <section class="container section">
       <SectionTitle title="最新发布" subtitle="新鲜好物抢先看" to="/products" />
       <el-skeleton v-if="loading" :rows="5" animated />
       <div v-else-if="home.latest.length" class="product-grid">
-        <div v-for="(p, i) in home.latest" :key="p.id" v-reveal="{ delay: (i % 4) * 80 }">
-          <ProductCard :product="p" />
-        </div>
+        <ProductCard v-for="(p, i) in home.latest" :key="p.id" v-reveal="{ delay: (i % 4) * 80 }" :product="p" />
       </div>
       <EmptyState v-else text="暂无最新发布的闲置" />
     </section>
 
-    <!-- 平台公告 -->
     <section class="container section">
       <SectionTitle title="平台公告" subtitle="交易前请先阅读" />
       <div class="notice-card card" v-reveal>
@@ -150,7 +138,6 @@
       </div>
     </section>
 
-    <!-- 底部号召 -->
     <section class="container">
       <div class="cta" v-reveal>
         <div>
@@ -190,7 +177,6 @@ const home = reactive({
   stats: { onSaleCount: 0, userCount: 0, completedCount: 0 }
 });
 
-/** 头图右侧的实拍商品照片拼贴：取首页热门商品的前 4 件 */
 const heroPhotos = computed(() => home.hot.slice(0, 4));
 
 function onResize() {
@@ -213,7 +199,6 @@ onMounted(async () => {
     const data = await getHome();
     Object.assign(home, data);
   } catch {
-    /* 错误提示由拦截器处理 */
   } finally {
     loading.value = false;
   }
@@ -222,7 +207,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
 </script>
 
 <style scoped>
-/* ---------- Hero ---------- */
 .hero {
   background: radial-gradient(circle at 85% 20%, rgba(94, 234, 212, 0.28), transparent 40%),
     radial-gradient(circle at 10% 90%, rgba(255, 138, 61, 0.18), transparent 45%),
@@ -365,7 +349,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
   transform: rotate(-3deg);
 }
 
-/* ---------- 轮播 ---------- */
 .carousel-wrap {
   margin-top: -36px;
   position: relative;
@@ -436,7 +419,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
   transform: translateX(3px);
 }
 
-/* ---------- 数据条 ---------- */
 .stats-strip {
   margin-top: 22px;
   display: flex;
@@ -476,7 +458,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
   margin-left: auto;
 }
 
-/* ---------- 分类 ---------- */
 .category-grid {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
@@ -520,7 +501,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
   color: var(--c-muted);
 }
 
-/* ---------- 视频区 ---------- */
 .video-section {
   background: linear-gradient(180deg, #0f2b27, #123a34);
   color: #cfe3df;
@@ -590,7 +570,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
   display: block;
 }
 
-/* ---------- 公告 ---------- */
 .notice-card {
   padding: 6px 22px;
 }
@@ -623,7 +602,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
   padding-top: 2px;
 }
 
-/* ---------- CTA ---------- */
 .cta {
   background: linear-gradient(120deg, #16a085, #0e8c74 55%, #0f766e);
   border-radius: 18px;
@@ -645,7 +623,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
   font-size: 14px;
 }
 
-/* ---------- 响应式 ---------- */
 @media (max-width: 1024px) {
   .category-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));

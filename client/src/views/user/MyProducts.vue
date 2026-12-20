@@ -93,7 +93,6 @@ async function changeStatus(p, target) {
     ElMessage.success(target === 'on_sale' ? '已重新上架' : '已下架');
     fetchList();
   } catch {
-    /* 已提示 */
   }
 }
 
@@ -109,7 +108,6 @@ async function remove(p) {
     if (list.value.length === 1 && page.value > 1) page.value -= 1;
     fetchList();
   } catch {
-    /* 已提示 */
   }
 }
 

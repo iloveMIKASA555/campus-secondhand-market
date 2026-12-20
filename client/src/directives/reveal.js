@@ -1,8 +1,5 @@
-/**
- * v-reveal 滚动渐入指令
- * 用法：<div v-reveal>...</div> 或 <div v-reveal="{ delay: 150 }">
- * 元素进入视口后添加 reveal-visible 类，配合 base.css 中的 .reveal 过渡实现滚动特效。
- */
+// v-reveal：元素进入视口后加上 reveal-visible 类，过渡样式在 base.css 的 .reveal 里
+// 可传 { delay: 150 } 控制延迟
 const observer =
   typeof IntersectionObserver !== 'undefined'
     ? new IntersectionObserver(

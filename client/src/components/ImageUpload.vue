@@ -66,7 +66,6 @@ async function handleUpload({ file }) {
     }
     emit('update:modelValue', [...props.modelValue, data.url]);
   } catch {
-    /* 错误提示已由请求拦截器统一处理 */
   } finally {
     uploading.value = false;
   }

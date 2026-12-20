@@ -31,7 +31,6 @@ const upload = multer({
   }
 });
 
-// POST /api/upload  (form-data: file)
 router.post('/', auth, upload.single('file'), (req, res) => {
   if (!req.file) throw new HttpError(400, '请选择要上传的图片');
   ok(res, { url: `/uploads/${req.file.filename}`, filename: req.file.filename }, '上传成功', 201);

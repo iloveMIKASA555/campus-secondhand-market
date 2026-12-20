@@ -1,18 +1,16 @@
 <template>
   <div class="dashboard" v-loading="loading">
-    <!-- 统计卡片 -->
     <div class="stat-cards">
-      <div class="s-card" v-for="c in cards" :key="c.key">
-        <div class="s-icon" :style="{ background: c.bg, color: c.color }"><el-icon :size="26"><component :is="c.icon" /></el-icon></div>
-        <div class="s-info">
-          <span class="s-label">{{ c.label }}</span>
-          <strong class="s-value">{{ c.value }}</strong>
-          <span class="s-sub">{{ c.sub }}</span>
+      <div class="overview-card" v-for="c in cards" :key="c.key">
+        <div class="overview-icon" :style="{ background: c.bg, color: c.color }"><el-icon :size="26"><component :is="c.icon" /></el-icon></div>
+        <div class="overview-info">
+          <span class="overview-label">{{ c.label }}</span>
+          <strong class="overview-value">{{ c.value }}</strong>
+          <span class="overview-sub">{{ c.sub }}</span>
         </div>
       </div>
     </div>
 
-    <!-- 图表 -->
     <div class="chart-grid">
       <div class="card chart-card">
         <h3>各分类在售商品分布</h3>
@@ -75,7 +73,7 @@ function initChart(el, option) {
 }
 
 function renderCharts() {
-  // 1. 分类饼图（关闭入场/缩放动画，避免扇区标签在重绘瞬间错位）
+  // 分类饼图关掉动画，缩放重绘时标签容易错位
   initChart(pieRef.value, {
     animation: false,
     color: PALETTE,
@@ -95,8 +93,7 @@ function renderCharts() {
     ]
   });
 
-  // 2. 订单状态环形图
-  const statusColors = { 待确认: '#F59E0B', 待完成: '#0EA5E9', 已完成: '#16A085', 已取消: '#9CA3AF' };
+    const statusColors = { 待确认: '#F59E0B', 待完成: '#0EA5E9', 已完成: '#16A085', 已取消: '#9CA3AF' };
   initChart(statusRef.value, {
     tooltip: { trigger: 'item', formatter: '{b}：{c} 笔（{d}%）' },
     legend: { bottom: 0, icon: 'circle', itemWidth: 10, itemHeight: 10, textStyle: { color: '#6b7280' } },
@@ -116,8 +113,7 @@ function renderCharts() {
     ]
   });
 
-  // 3. 近 7 天折线图
-  const dates = stats.trend.map((t) => t.date);
+    const dates = stats.trend.map((t) => t.date);
   initChart(lineRef.value, {
     color: ['#16A085', '#FF8A3D'],
     tooltip: { trigger: 'axis' },
@@ -147,8 +143,7 @@ function renderCharts() {
     ]
   });
 
-  // 4. 近 7 天成交额柱状图
-  initChart(barRef.value, {
+    initChart(barRef.value, {
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (v) => `¥${Number(v).toFixed(2)}` },
     grid: { left: 56, right: 24, top: 24, bottom: 30 },
     xAxis: { type: 'category', data: dates, axisLine: { lineStyle: { color: '#d1d5db' } }, axisLabel: { color: '#6b7280' } },
@@ -181,7 +176,6 @@ onMounted(async () => {
     stats.statusDist = data.statusDist;
     stats.trend = data.trend;
   } catch {
-    /* 已提示 */
   } finally {
     loading.value = false;
   }
@@ -209,7 +203,7 @@ onBeforeUnmount(() => {
   gap: 16px;
   margin-bottom: 18px;
 }
-.s-card {
+.overview-card {
   background: #fff;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -219,11 +213,11 @@ onBeforeUnmount(() => {
   gap: 14px;
   transition: transform 0.2s, box-shadow 0.2s;
 }
-.s-card:hover {
+.overview-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-hover);
 }
-.s-icon {
+.overview-icon {
   width: 52px;
   height: 52px;
   border-radius: 14px;
@@ -233,21 +227,21 @@ onBeforeUnmount(() => {
   font-size: 26px;
   flex-shrink: 0;
 }
-.s-info {
+.overview-info {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
-.s-label {
+.overview-label {
   font-size: 13px;
   color: var(--c-muted);
 }
-.s-value {
+.overview-value {
   font-size: 24px;
   line-height: 1.3;
   color: var(--c-title);
 }
-.s-sub {
+.overview-sub {
   font-size: 12px;
   color: #9ca3af;
 }

@@ -14,8 +14,6 @@ function dateStr(d) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-/* ======================= 数据看板 ======================= */
-// GET /api/admin/stats
 router.get('/stats', (req, res) => {
   const one = (sql, ...p) => db.prepare(sql).get(...p);
   const cards = {
@@ -66,8 +64,6 @@ router.get('/stats', (req, res) => {
   ok(res, { cards, categoryDist, trend, statusDist });
 });
 
-/* ======================= 用户管理 ======================= */
-// GET /api/admin/users?keyword=&page=&pageSize=
 router.get('/users', (req, res) => {
   const keyword = String(req.query.keyword || '').trim();
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
@@ -92,7 +88,6 @@ router.get('/users', (req, res) => {
   ok(res, { list, total, page, pageSize });
 });
 
-// PUT /api/admin/users/:id/status  { status: 1 | 0 }
 router.put('/users/:id/status', (req, res) => {
   const id = Number(req.params.id);
   const status = Number(req.body?.status);
@@ -107,8 +102,6 @@ router.put('/users/:id/status', (req, res) => {
   ok(res, { id, status }, status === 1 ? '已启用该用户' : '已禁用该用户');
 });
 
-/* ======================= 商品管理 ======================= */
-// GET /api/admin/products?keyword=&categoryId=&status=&page=&pageSize=
 router.get('/products', (req, res) => {
   const { keyword = '', categoryId = '', status = '' } = req.query;
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
@@ -141,7 +134,6 @@ router.get('/products', (req, res) => {
   ok(res, { list, total, page, pageSize });
 });
 
-// PUT /api/admin/products/:id/violation  违规下架
 router.put('/products/:id/violation', (req, res) => {
   const product = db.prepare('SELECT * FROM products WHERE id = ?').get(Number(req.params.id));
   if (!product) throw new HttpError(404, '商品不存在');
@@ -154,7 +146,6 @@ router.put('/products/:id/violation', (req, res) => {
   ok(res, null, '已违规下架并通知卖家');
 });
 
-// PUT /api/admin/products/:id/restore  恢复上架（违规 → 在售）
 router.put('/products/:id/restore', (req, res) => {
   const product = db.prepare('SELECT * FROM products WHERE id = ?').get(Number(req.params.id));
   if (!product) throw new HttpError(404, '商品不存在');
@@ -164,7 +155,6 @@ router.put('/products/:id/restore', (req, res) => {
   ok(res, null, '已恢复上架');
 });
 
-// DELETE /api/admin/products/:id
 router.delete('/products/:id', (req, res) => {
   const product = db.prepare('SELECT * FROM products WHERE id = ?').get(Number(req.params.id));
   if (!product) throw new HttpError(404, '商品不存在');
@@ -176,8 +166,6 @@ router.delete('/products/:id', (req, res) => {
   ok(res, null, '商品已删除');
 });
 
-/* ======================= 分类管理 ======================= */
-// POST /api/admin/categories  { name, icon, sort }
 router.post('/categories', (req, res) => {
   const name = String(req.body?.name || '').trim();
   const icon = String(req.body?.icon || 'CollectionTag').trim().slice(0, 20) || 'CollectionTag';
@@ -188,7 +176,6 @@ router.post('/categories', (req, res) => {
   ok(res, db.prepare('SELECT * FROM categories WHERE id = ?').get(Number(info.lastInsertRowid)), '分类已添加', 201);
 });
 
-// PUT /api/admin/categories/:id
 router.put('/categories/:id', (req, res) => {
   const id = Number(req.params.id);
   const cat = db.prepare('SELECT * FROM categories WHERE id = ?').get(id);
@@ -203,7 +190,6 @@ router.put('/categories/:id', (req, res) => {
   ok(res, db.prepare('SELECT * FROM categories WHERE id = ?').get(id), '分类已更新');
 });
 
-// DELETE /api/admin/categories/:id
 router.delete('/categories/:id', (req, res) => {
   const id = Number(req.params.id);
   const cat = db.prepare('SELECT * FROM categories WHERE id = ?').get(id);
@@ -214,8 +200,6 @@ router.delete('/categories/:id', (req, res) => {
   ok(res, null, '分类已删除');
 });
 
-/* ======================= 订单管理 ======================= */
-// GET /api/admin/orders?keyword=&status=&page=&pageSize=
 router.get('/orders', (req, res) => {
   const { keyword = '', status = '' } = req.query;
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
@@ -243,7 +227,6 @@ router.get('/orders', (req, res) => {
   ok(res, { list, total, page, pageSize });
 });
 
-// PUT /api/admin/orders/:id/cancel  管理员取消异常订单
 router.put('/orders/:id/cancel', (req, res) => {
   const reason = String(req.body?.reason || '').trim().slice(0, 100) || '管理员取消';
   transaction(() => {
@@ -258,7 +241,6 @@ router.put('/orders/:id/cancel', (req, res) => {
   ok(res, null, '订单已取消');
 });
 
-/* ======================= 公告管理 ======================= */
 router.get('/notices', (req, res) => {
   ok(res, db.prepare('SELECT * FROM notices ORDER BY created_at DESC, id DESC').all());
 });
@@ -290,7 +272,6 @@ router.delete('/notices/:id', (req, res) => {
   ok(res, null, '公告已删除');
 });
 
-/* ======================= 轮播图管理 ======================= */
 router.get('/banners', (req, res) => {
   ok(res, db.prepare('SELECT * FROM banners ORDER BY sort ASC, id ASC').all());
 });

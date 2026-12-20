@@ -122,7 +122,6 @@ async function save() {
     dialogVisible.value = false;
     fetchList();
   } catch {
-    /* 已提示 */
   } finally {
     saving.value = false;
   }
@@ -139,7 +138,6 @@ async function remove(row) {
     ElMessage.success('分类已删除');
     fetchList();
   } catch {
-    /* 已提示（如有商品会被后端拦截） */
   }
 }
 

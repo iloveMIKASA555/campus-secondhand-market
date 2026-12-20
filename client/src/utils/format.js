@@ -1,4 +1,3 @@
-/** 价格格式化 */
 export function formatPrice(n) {
   return `¥${Number(n || 0).toFixed(2)}`;
 }
@@ -9,7 +8,6 @@ function toDate(s) {
   return Number.isNaN(d.getTime()) ? null : d;
 }
 
-/** 相对时间：刚刚 / x 分钟前 / x 小时前 / x 天前 / 日期 */
 export function timeAgo(s) {
   const d = toDate(s);
   if (!d) return '';
@@ -21,7 +19,6 @@ export function timeAgo(s) {
   return String(s).slice(0, 10);
 }
 
-/** 日期时间：YYYY-MM-DD HH:mm */
 export function formatDateTime(s) {
   if (!s) return '';
   return String(s).slice(0, 16);
@@ -32,7 +29,6 @@ export function formatDate(s) {
   return String(s).slice(0, 10);
 }
 
-/* ---------- 状态映射 ---------- */
 export const CONDITION_LIST = ['全新', '九成新', '八成新', '七成新及以下'];
 
 export const PRODUCT_STATUS = {

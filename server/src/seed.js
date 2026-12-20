@@ -13,7 +13,6 @@ function pad(n) {
 function fmt(d) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 }
-/** 距现在 days 天前、再往前 hours 小时的时间字符串（本地时间） */
 function ago(days, hours = 0) {
   return fmt(new Date(Date.now() - days * 86400000 - hours * 3600000));
 }
@@ -90,13 +89,11 @@ function runSeed() {
   const hash = bcrypt.hashSync('123456', 10);
 
   transaction(() => {
-    // 清空旧数据
     for (const t of ['messages', 'favorites', 'comments', 'orders', 'banners', 'notices', 'products', 'categories', 'users']) {
       db.exec(`DELETE FROM ${t}`);
     }
     db.exec("DELETE FROM sqlite_sequence WHERE name IN ('messages','favorites','comments','orders','banners','notices','products','categories','users')");
 
-    /* ---------- 用户 ---------- */
     const insUser = db.prepare('INSERT INTO users (username, password, nickname, avatar, phone, email, role, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?)');
     insUser.run('admin', hash, '平台管理员', '/uploads/seed/avatar-admin.svg', '13800000000', 'admin@campus.edu.cn', 'admin', ago(30));
     const users = {};
@@ -111,7 +108,6 @@ function runSeed() {
       users[username] = Number(info.lastInsertRowid);
     }
 
-    /* ---------- 分类 ---------- */
     const catIds = {};
     const insCat = db.prepare('INSERT INTO categories (name, icon, sort, created_at) VALUES (?, ?, ?, ?)');
     CATEGORIES.forEach(([name, icon, sort]) => {
@@ -119,7 +115,6 @@ function runSeed() {
       catIds[name] = Number(info.lastInsertRowid);
     });
 
-    /* ---------- 商品 ---------- */
     const insProduct = db.prepare(
       `INSERT INTO products (title, category_id, price, original_price, condition, description, cover, images, trade_location, contact, seller_id, views, status, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'on_sale', ?, ?)`
@@ -133,7 +128,6 @@ function runSeed() {
       productIds.push(Number(info.lastInsertRowid));
     });
 
-    /* ---------- 订单 ---------- */
     const insOrder = db.prepare(
       `INSERT INTO orders (order_no, product_id, buyer_id, seller_id, price, trade_type, remark, status, cancel_reason, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
@@ -166,7 +160,6 @@ function runSeed() {
       insOrder.run(orderNo(2), pid, users.wangwu, prod.seller_id, prod.price, 'pickup', '', 'cancelled', '买家临时不需要了', ago(2, 8), ago(2, 5));
     }
 
-    /* ---------- 收藏 ---------- */
     const insFav = db.prepare('INSERT INTO favorites (user_id, product_id, created_at) VALUES (?, ?, ?)');
     const favs = [
       ['lisi', 15, ago(1)],
@@ -180,7 +173,6 @@ function runSeed() {
     ];
     for (const [u, pNo, t] of favs) insFav.run(users[u], productIds[pNo - 1], t);
 
-    /* ---------- 留言 ---------- */
     const insComment = db.prepare('INSERT INTO comments (product_id, user_id, content, parent_id, created_at) VALUES (?, ?, ?, ?, ?)');
     function addThread(pNo, items) {
       const pid = productIds[pNo - 1];
@@ -211,19 +203,16 @@ function runSeed() {
     ]);
     addThread(26, [['zhaoliu', '青轴会不会有点吵？宿舍用可以吗？', false, ago(0, 9)]]);
 
-    /* ---------- 公告 ---------- */
     const insNotice = db.prepare('INSERT INTO notices (title, content, created_at) VALUES (?, ?, ?)');
     insNotice.run('欢迎来到校园二手市场', '毕业季、开学季闲置流转平台正式上线！教材、数码、生活用品、代步工具都能在这里找到新主人，让好物循环起来。', ago(7));
     insNotice.run('交易安全提示', '请优先选择校内公共场所当面交易、当面验货；切勿脱离平台向陌生人提前转账；遇到违规商品或可疑行为请及时在商品页留言或联系管理员。', ago(4));
     insNotice.run('毕业季闲置专场开启', '毕业季闲置专场上线，自行车、吉他、台灯等好物低至 3 折，发布闲置即可获得更多曝光，快来发布你的第一件闲置吧！', ago(1));
 
-    /* ---------- 轮播图 ---------- */
     const insBanner = db.prepare('INSERT INTO banners (title, subtitle, image, product_id, sort, created_at) VALUES (?, ?, ?, ?, ?, ?)');
     insBanner.run('毕业季闲置流转', '让闲置好物遇见新主人，教材、代步工具、生活用品低至 3 折起', '/uploads/seed/banner-1.jpg', null, 1, ago(7));
     insBanner.run('教材书籍专区', '学长学姐的课本和笔记，开学季省钱又环保', '/uploads/seed/banner-2.jpg', productIds[0], 2, ago(6));
     insBanner.run('数码好物 · 当面验货', '校内当面交易，看得见摸得着更放心', '/uploads/seed/banner-3.jpg', productIds[6], 3, ago(5));
 
-    /* ---------- 站内消息 ---------- */
     const insMsg = db.prepare('INSERT INTO messages (user_id, type, content, link, is_read, created_at) VALUES (?, ?, ?, ?, ?, ?)');
     insMsg.run(users.zhangsan, 'comment', '李四 在你的商品「罗技 M585 无线鼠标」下留言：请问可以小刀吗？', '/user/products', 1, ago(3));
     insMsg.run(users.zhangsan, 'order', '王五 对你的商品「机械键盘 87 键 青轴」发起了购买，请及时确认', '/user/orders', 1, ago(1, 1));

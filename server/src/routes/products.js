@@ -59,8 +59,6 @@ function validateProductBody(body) {
   };
 }
 
-/* ---------------- 商品列表 / 搜索 / 筛选 ---------------- */
-// GET /api/products?keyword=&categoryId=&minPrice=&maxPrice=&condition=&sort=&page=&pageSize=
 router.get('/', (req, res) => {
   const { keyword = '', categoryId, minPrice, maxPrice, condition, sort = 'latest' } = req.query;
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
@@ -116,8 +114,6 @@ router.get('/', (req, res) => {
   ok(res, { list: rows.map(parseProduct), total, page, pageSize });
 });
 
-/* ---------------- 我发布的商品 ---------------- */
-// GET /api/products/mine?status=&page=&pageSize=
 router.get('/mine', auth, (req, res) => {
   const { status = '' } = req.query;
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
@@ -144,8 +140,6 @@ router.get('/mine', auth, (req, res) => {
   ok(res, { list: rows.map(parseProduct), total, page, pageSize });
 });
 
-/* ---------------- 商品详情 ---------------- */
-// GET /api/products/:id
 router.get('/:id', optionalAuth, (req, res) => {
   const id = Number(req.params.id);
   const row = db
@@ -159,7 +153,6 @@ router.get('/:id', optionalAuth, (req, res) => {
     .get(id);
   if (!row) throw new HttpError(404, '商品不存在或已被删除');
 
-  // 浏览量 +1
   db.prepare('UPDATE products SET views = views + 1 WHERE id = ?').run(id);
   const product = parseProduct(row);
   product.views += 1;
@@ -191,8 +184,6 @@ router.get('/:id', optionalAuth, (req, res) => {
   ok(res, { product, seller, favorited, related });
 });
 
-/* ---------------- 发布商品 ---------------- */
-// POST /api/products
 router.post('/', auth, (req, res) => {
   const data = validateProductBody(req.body);
   const info = db
@@ -217,8 +208,6 @@ router.post('/', auth, (req, res) => {
   ok(res, product, '发布成功', 201);
 });
 
-/* ---------------- 编辑商品 ---------------- */
-// PUT /api/products/:id
 router.put('/:id', auth, (req, res) => {
   const id = Number(req.params.id);
   const product = db.prepare('SELECT * FROM products WHERE id = ?').get(id);
@@ -248,8 +237,6 @@ router.put('/:id', auth, (req, res) => {
   ok(res, parseProduct(db.prepare('SELECT * FROM products WHERE id = ?').get(id)), '修改成功');
 });
 
-/* ---------------- 上架 / 下架 ---------------- */
-// PUT /api/products/:id/status  { status: 'on_sale' | 'off_shelf' }
 router.put('/:id/status', auth, (req, res) => {
   const id = Number(req.params.id);
   const product = db.prepare('SELECT * FROM products WHERE id = ?').get(id);
@@ -268,8 +255,6 @@ router.put('/:id/status', auth, (req, res) => {
   ok(res, { id, status: target }, target === 'on_sale' ? '已重新上架' : '已下架');
 });
 
-/* ---------------- 删除商品 ---------------- */
-// DELETE /api/products/:id
 router.delete('/:id', auth, (req, res) => {
   const id = Number(req.params.id);
   const product = db.prepare('SELECT * FROM products WHERE id = ?').get(id);

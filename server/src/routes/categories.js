@@ -4,7 +4,6 @@ const { ok } = require('../utils/http');
 
 const router = express.Router();
 
-// GET /api/categories  分类列表（含在售商品数量）
 router.get('/', (req, res) => {
   const rows = db
     .prepare(

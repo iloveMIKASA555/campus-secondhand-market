@@ -1,6 +1,5 @@
 <template>
   <div class="profile">
-    <!-- 基本资料 -->
     <div class="card block">
       <h2 class="block-title">基本资料</h2>
       <div class="profile-body">
@@ -39,7 +38,6 @@
       </div>
     </div>
 
-    <!-- 修改密码 -->
     <div class="card block">
       <h2 class="block-title">修改密码</h2>
       <el-form ref="pwdRef" :model="pwd" :rules="pwdRules" label-position="top" class="pwd-form">
@@ -127,7 +125,6 @@ async function handleAvatar({ file }) {
     form.avatar = data.url;
     ElMessage.success('头像已上传，记得点击「保存资料」');
   } catch {
-    /* 已提示 */
   }
 }
 
@@ -143,7 +140,6 @@ async function saveInfo() {
     userStore.setAuth(userStore.token, user);
     ElMessage.success('个人资料已更新');
   } catch {
-    /* 已提示 */
   } finally {
     saving.value = false;
   }
@@ -164,7 +160,6 @@ async function changePwd() {
       router.push('/login');
     }, 600);
   } catch {
-    /* 已提示 */
   } finally {
     changing.value = false;
   }

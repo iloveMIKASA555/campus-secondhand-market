@@ -1,7 +1,6 @@
 <template>
   <div class="auth-page">
     <div class="auth-card">
-      <!-- 左侧品牌区 -->
       <div class="auth-brand hide-mobile">
         <router-link to="/" class="brand-logo">
           <span class="logo-icon"><el-icon :size="18"><PriceTag /></el-icon></span>
@@ -16,7 +15,6 @@
         </ul>
       </div>
 
-      <!-- 右侧表单区 -->
       <div class="auth-form">
         <router-link to="/" class="back-home"><el-icon><ArrowLeft /></el-icon>返回首页</router-link>
         <h1>登录</h1>
@@ -91,7 +89,6 @@ async function submit() {
     if (redirect) router.replace(redirect);
     else router.replace(user.role === 'admin' ? '/admin/dashboard' : '/');
   } catch {
-    /* 错误提示已由拦截器处理 */
   } finally {
     loading.value = false;
   }

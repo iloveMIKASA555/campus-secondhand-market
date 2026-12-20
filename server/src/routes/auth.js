@@ -9,7 +9,6 @@ const { auth } = require('../middleware/auth');
 
 const router = express.Router();
 
-/* ---------------- 图形验证码（内存存储，5 分钟有效） ---------------- */
 const captchaStore = new Map();
 const CAPTCHA_CHARS = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 
@@ -38,7 +37,6 @@ function makeCaptchaSvg(code) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="40" viewBox="0 0 120 40"><rect width="120" height="40" rx="6" fill="#F1F5F9"/>${lines}${dots}${chars}</svg>`;
 }
 
-// GET /api/auth/captcha
 router.get('/captcha', (req, res) => {
   const now = Date.now();
   for (const [key, val] of captchaStore) {
@@ -60,8 +58,6 @@ function verifyCaptcha(captchaId, captchaCode) {
   }
 }
 
-/* ---------------- 注册 ---------------- */
-// POST /api/auth/register
 router.post('/register', (req, res) => {
   const { username, nickname, password, phone = '', email = '', captchaId, captchaCode } = req.body || {};
 
@@ -83,8 +79,6 @@ router.post('/register', (req, res) => {
   ok(res, { id: Number(info.lastInsertRowid) }, '注册成功', 201);
 });
 
-/* ---------------- 登录 ---------------- */
-// POST /api/auth/login
 router.post('/login', (req, res) => {
   const { username, password } = req.body || {};
   if (!username || !password) throw new HttpError(400, '请输入用户名和密码');
@@ -97,14 +91,10 @@ router.post('/login', (req, res) => {
   ok(res, { token, user: safeUser(user) }, '登录成功');
 });
 
-/* ---------------- 当前登录用户 ---------------- */
-// GET /api/auth/me
 router.get('/me', auth, (req, res) => {
   ok(res, safeUser(req.user));
 });
 
-/* ---------------- 修改个人资料 ---------------- */
-// PUT /api/auth/profile
 router.put('/profile', auth, (req, res) => {
   const { nickname, phone = '', email = '', avatar = '' } = req.body || {};
   if (!nickname || !String(nickname).trim() || String(nickname).trim().length > 20) throw new HttpError(400, '昵称不能为空且不超过 20 个字');
@@ -122,8 +112,6 @@ router.put('/profile', auth, (req, res) => {
   ok(res, safeUser(user), '资料已更新');
 });
 
-/* ---------------- 修改密码 ---------------- */
-// PUT /api/auth/password
 router.put('/password', auth, (req, res) => {
   const { oldPassword, newPassword } = req.body || {};
   if (!oldPassword || !newPassword) throw new HttpError(400, '请填写原密码和新密码');

@@ -123,7 +123,6 @@ async function violate(row) {
     ElMessage.success('已违规下架并通知卖家');
     fetchList();
   } catch {
-    /* 已提示 */
   }
 }
 
@@ -133,7 +132,6 @@ async function restore(row) {
     ElMessage.success('已恢复上架');
     fetchList();
   } catch {
-    /* 已提示 */
   }
 }
 
@@ -148,7 +146,6 @@ async function remove(row) {
     ElMessage.success('商品已删除');
     fetchList();
   } catch {
-    /* 已提示 */
   }
 }
 
@@ -157,7 +154,6 @@ onMounted(async () => {
   try {
     categories.value = await api.getCategories();
   } catch {
-    /* 忽略 */
   }
 });
 </script>

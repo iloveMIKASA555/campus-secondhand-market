@@ -3,7 +3,6 @@ const config = require('../config');
 const { db } = require('../db');
 const { HttpError } = require('../utils/http');
 
-/** 解析 token 并查出用户；失败返回 null */
 function resolveUser(req) {
   const header = req.headers.authorization || '';
   const token = header.startsWith('Bearer ') ? header.slice(7) : '';
@@ -18,7 +17,6 @@ function resolveUser(req) {
   }
 }
 
-/** 必须登录 */
 function auth(req, res, next) {
   const user = resolveUser(req);
   if (!user) return next(new HttpError(401, '请先登录或登录已过期'));
@@ -26,13 +24,11 @@ function auth(req, res, next) {
   next();
 }
 
-/** 可选登录：登录了就挂上 req.user，没登录也放行 */
 function optionalAuth(req, res, next) {
   req.user = resolveUser(req);
   next();
 }
 
-/** 必须是管理员（需放在 auth 之后） */
 function requireAdmin(req, res, next) {
   if (!req.user || req.user.role !== 'admin') return next(new HttpError(403, '无权限访问，仅管理员可操作'));
   next();
