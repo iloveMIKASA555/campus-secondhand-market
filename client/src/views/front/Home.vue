@@ -92,28 +92,6 @@
       <EmptyState v-else text="还没有在售的闲置，快来发布第一件吧" />
     </section>
 
-    <section class="video-section">
-      <div class="container video-inner">
-        <div class="video-text" v-reveal>
-          <span class="pill">校园短片</span>
-          <h2>让闲置流动起来<br />四步完成一次校园交易</h2>
-          <p>观看平台介绍短片，约一分半钟带你走完从发布闲置、搜索筛选到下单确认的完整流程；下方四步快速了解交易步骤。</p>
-          <ol class="steps">
-            <li><b>01</b><div><strong>发布闲置</strong><span>拍照上传，填写成色与价格</span></div></li>
-            <li><b>02</b><div><strong>留言沟通</strong><span>留言提问，卖家在线回复</span></div></li>
-            <li><b>03</b><div><strong>当面交易</strong><span>校内见面验货，安全可靠</span></div></li>
-            <li><b>04</b><div><strong>确认完成</strong><span>买家确认收货，交易完成</span></div></li>
-          </ol>
-        </div>
-        <div class="video-box" v-reveal="{ delay: 120 }">
-          <video controls preload="metadata" poster="/video/poster.jpg" playsinline>
-            <source src="/video/guide.mp4" type="video/mp4" />
-            您的浏览器不支持 HTML5 视频播放。
-          </video>
-        </div>
-      </div>
-    </section>
-
     <section class="container section">
       <SectionTitle title="最新发布" subtitle="新鲜好物抢先看" to="/products" />
       <el-skeleton v-if="loading" :rows="5" animated />
@@ -501,75 +479,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
   color: var(--c-muted);
 }
 
-.video-section {
-  background: linear-gradient(180deg, #0f2b27, #123a34);
-  color: #cfe3df;
-  padding: 56px 0;
-  margin: 20px 0;
-}
-.video-inner {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 44px;
-  align-items: center;
-}
-.pill {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 14px;
-  background: rgba(94, 234, 212, 0.14);
-  color: #5eead4;
-  font-size: 13px;
-  margin-bottom: 12px;
-}
-.video-text h2 {
-  color: #fff;
-  font-size: 30px;
-  line-height: 1.3;
-}
-.video-text > p {
-  margin-top: 10px;
-  color: #a9c6c1;
-  font-size: 14px;
-}
-.steps {
-  margin-top: 22px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-.steps li {
-  display: flex;
-  gap: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  padding: 12px;
-}
-.steps b {
-  color: #5eead4;
-  font-size: 20px;
-  font-weight: 800;
-  line-height: 1.2;
-}
-.steps strong {
-  display: block;
-  color: #fff;
-  font-size: 14px;
-}
-.steps span {
-  font-size: 12px;
-  color: #9bb8b3;
-}
-.video-box video {
-  width: 100%;
-  border-radius: 16px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-  background: #000;
-  aspect-ratio: 16 / 9;
-  display: block;
-}
-
 .notice-card {
   padding: 6px 22px;
 }
@@ -631,12 +540,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
     font-size: 36px;
   }
 }
-@media (max-width: 900px) {
-  .video-inner {
-    grid-template-columns: 1fr;
-    gap: 26px;
-  }
-}
 @media (max-width: 768px) {
   .hero {
     padding: 34px 0 60px;
@@ -680,9 +583,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
   .category-name {
     font-size: 13px;
   }
-  .steps {
-    grid-template-columns: 1fr;
-  }
   .banner-overlay {
     padding-left: 18px;
   }
@@ -703,9 +603,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
     margin-top: 10px;
     padding: 5px 14px;
     font-size: 12px;
-  }
-  .video-text h2 {
-    font-size: 24px;
   }
   .notice-card {
     padding: 4px 14px;

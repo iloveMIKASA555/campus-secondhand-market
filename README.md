@@ -48,7 +48,7 @@ npm start
 
 ### 前台（用户端）
 
-- **首页**：轮播图、搜索框与热门搜索词、分类导航、平台数据统计（数字滚动动画）、热门闲置、最新发布、HTML5 视频播放平台指南、交易流程、平台公告、滚动渐入动效
+- **首页**：轮播图、搜索框与热门搜索词、分类导航、平台数据统计（数字滚动动画）、热门闲置、最新发布、平台公告、滚动渐入动效
 - **全部闲置**：关键词搜索（标题+描述）、分类、价格区间、成色筛选、排序（最新/价格升/价格降/最多浏览）、分页；筛选条件同步到 URL
 - **商品详情**：多图切换与大图预览、收藏、立即购买（弹窗选择交易方式与留言）、留言问答与卖家回复、相关推荐、卖家信息
 - **发布 / 编辑闲置**：表单校验、多图上传（≤5 张、2MB 限制、格式白名单）、编辑、上下架、删除
@@ -72,7 +72,6 @@ npm start
 ```
 .
 ├── client/                     # 前端 Vue 3 + Vite
-│   ├── public/video/           # 首页视频(CC0)与封面
 │   └── src/
 │       ├── api/                # Axios 封装与接口函数
 │       ├── assets/styles/      # 全局样式与主题变量
@@ -124,7 +123,7 @@ npm start
 | [03-代码说明文档](docs/03-代码说明文档.md) | 核心模块与算法逻辑（JWT、订单状态机与事务、动态 SQL、上传、ECharts、v-reveal） |
 | [04-测试分析报告](docs/04-测试分析报告.md) | 功能测试用例、自动化测试、BUG 记录、兼容性与性能、线上验证（P7 待补） |
 | [05-AI使用记录](docs/05-AI使用记录.md) | AI 辅助开发记录（提示词、生成结果、审查修改） |
-| [06-答辩讲解手册](docs/06-答辩讲解手册.md) | 答辩用：逐功能讲解代码位置、实现原理、知识点、高频问答与演示流程 |
+| [06-答辩知识点手册](docs/06-答辩知识点手册.md) | 答辩用：按课程知识点（HTML5 / CSS3 / JS / Vue 3 / Element Plus / Axios / ECharts / Vite / Node / SQL / 工程化）逐条整理，含项目落点与速记 |
 | [api.md](docs/api.md) | 后端 REST 接口文档（约 45 个接口） |
 | 开发方案.md（根目录） | 阶段计划与最后阶段 P7 的线上部署步骤 |
 
@@ -140,7 +139,7 @@ npm start
 | 代码仓库 | https://github.com/iloveMIKASA555/campus-secondhand-market |
 | 托管平台 | Railway（免费套餐，无需绑定信用卡；使用根目录 `Dockerfile` 单服务部署） |
 | 部署方式 | 推送 `main` 分支 → Railway 自动拉取代码、`docker build`（安装依赖 → `vite build`）→ 启动 `node server/src/server.js`；一个服务同时提供前端页面、接口、图片与 SQLite 数据库，空库首次启动自动写入演示数据 |
-| 访问说明 | 免费实例无访问约几分钟后自动休眠，下次打开需等待数秒唤醒；视频文件约 15MB，国内首次加载可能稍慢 |
+| 访问说明 | 免费实例无访问约几分钟后自动休眠，下次打开需等待数秒唤醒 |
 | 已知限制 | 免费实例为临时磁盘，重新部署/重启后 SQLite 数据与用户上传图片会回到初始演示数据（启动时自动 seed，答辩演示不受影响）；如需持久化可在 Railway 挂载 Volume 或换云数据库 |
 
 > 备选部署文件：`render.yaml`（Render Blueprint，需绑定银行卡验证身份）、`Dockerfile`（任意支持 Docker 的平台如 Koyeb 等均可直接使用）。部署配置与踩坑记录见 `docs/04-测试分析报告.md` 第 9 节。
@@ -153,7 +152,6 @@ npm start
 
 - 使用 Git 管理，提交信息遵循 `chore:/feat:/docs:/fix:` 等规范；仓库保留了从项目初始化 → 后端完成 → 前端完成 → 文档与测试的真实提交记录。
 - 素材说明：
-  - 商品图片（31 件商品共 57 张）、首页轮播图（3 张）、视频封面（1 张）均为实拍照片，来自免费图库 **Pixabay**（Pixabay Content License，可免费使用），已下载到本地 `server/seed-assets/`，逐张来源地址见 [`server/seed-assets/SOURCES.md`](server/seed-assets/SOURCES.md)；
-  - 首页视频 `client/public/video/guide.mp4` 为本项目自制的平台介绍短片（约 1 分 36 秒，1280×720）：画面取自系统真实界面截图与项目实拍图片，配中文合成旁白和轻背景音乐；封面 `poster.jpg` 取自视频标题画面；
+  - 商品图片（31 件商品共 57 张）、首页轮播图（3 张）均为实拍照片，来自免费图库 **Pixabay**（Pixabay Content License，可免费使用），已下载到本地 `server/seed-assets/`，逐张来源地址见 [`server/seed-assets/SOURCES.md`](server/seed-assets/SOURCES.md)；
   - 用户头像为 `server/src/gen-assets.js` 生成的姓氏首字 SVG；
   - 界面图标统一使用 Element Plus 线性图标（不使用 Emoji 充当图片或图标）。
