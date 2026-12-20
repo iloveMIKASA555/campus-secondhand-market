@@ -1,12 +1,11 @@
 <template>
   <div class="card my-messages">
     <div class="head">
-      <h2>消息通知 <small v-if="unread" class="unread-text">{{ unread }} 条未读</small></h2>
-      <el-button size="small" round :disabled="!unread" @click="readAll">全部标为已读</el-button>
+      <h2>消息通知</h2>
     </div>
 
     <div v-loading="loading" class="list">
-      <div v-for="m in list" :key="m.id" class="msg-item" :class="{ unread: !m.is_read }" @click="handleClick(m)">
+      <div v-for="m in list" :key="m.id" class="msg-item" @click="go(m)">
         <span class="dot" v-if="!m.is_read"></span>
         <span class="msg-icon"><el-icon :size="18"><component :is="typeMap[m.type]?.icon || 'Bell'" /></el-icon></span>
         <div class="msg-body">
@@ -29,7 +28,6 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
-import { ElMessage } from 'element-plus';
 import * as api from '../../api';
 import { useUserStore } from '../../stores/user';
 import { timeAgo } from '../../utils/format';
@@ -47,7 +45,6 @@ const typeMap = {
 
 const list = ref([]);
 const total = ref(0);
-const unread = ref(0);
 const page = ref(1);
 const pageSize = 8;
 const loading = ref(true);
@@ -56,10 +53,16 @@ async function fetchList() {
   loading.value = true;
   try {
     const data = await api.getMessages({ page: page.value, pageSize });
+    // 进入消息页即视为已读：有未读时先全部标记已读，再清掉铃铛/侧边栏红标
+    if (data.unread > 0) {
+      await api.readAllMessages();
+      data.list.forEach((m) => (m.is_read = 1));
+      userStore.unread = 0;
+    } else {
+      userStore.unread = 0;
+    }
     list.value = data.list;
     total.value = data.total;
-    unread.value = data.unread;
-    userStore.unread = data.unread;
   } catch {
     list.value = [];
   } finally {
@@ -67,36 +70,9 @@ async function fetchList() {
   }
 }
 
-async function markRead(m) {
-  if (m.is_read) return;
-  try {
-    await api.readMessage(m.id);
-    m.is_read = 1;
-    unread.value = Math.max(0, unread.value - 1);
-    userStore.unread = Math.max(0, userStore.unread - 1);
-  } catch {
-  }
-}
-
 function go(m) {
   if (!m.link) return;
-  // 留言类消息可能是商品详情链接
   router.push(m.link);
-}
-
-async function handleClick(m) {
-  await markRead(m);
-}
-
-async function readAll() {
-  try {
-    await api.readAllMessages();
-    list.value.forEach((m) => (m.is_read = 1));
-    unread.value = 0;
-    userStore.unread = 0;
-    ElMessage.success('已全部标为已读');
-  } catch {
-  }
 }
 
 onMounted(fetchList);
