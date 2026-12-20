@@ -25,7 +25,6 @@
             <span v-if="userStore.unread" class="menu-badge">{{ userStore.unread }}</span>
           </el-menu-item>
         </el-menu>
-        <el-button type="primary" class="publish-btn" round @click="router.push('/publish')"><el-icon style="margin-right: 4px"><Plus /></el-icon>发布闲置</el-button>
       </aside>
 
       <section class="user-main">
@@ -41,13 +40,12 @@
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { useRoute } from 'vue-router';
 import * as api from '../../api';
 import { useUserStore } from '../../stores/user';
 import { fileUrl } from '../../api/request';
 
 const route = useRoute();
-const router = useRouter();
 const userStore = useUserStore();
 // 待我处理的订单数量（买家待确认完成 + 卖家待确认订单）
 const todoCount = ref(0);
@@ -147,10 +145,6 @@ watch(
   font-size: 11px;
   text-align: center;
 }
-.publish-btn {
-  width: 100%;
-  margin-top: 12px;
-}
 .user-main {
   min-width: 0;
 }
@@ -176,9 +170,6 @@ watch(
     padding: 0 12px;
     margin: 0 2px;
     height: 40px;
-  }
-  .publish-btn {
-    margin-top: 8px;
   }
 }
 </style>

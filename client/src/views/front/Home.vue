@@ -66,9 +66,6 @@
             <span>笔成功交易</span>
           </div>
         </div>
-        <div class="stat-item stat-cta">
-          <el-button type="primary" size="large" round @click="router.push('/publish')"><el-icon style="margin-right: 5px"><Plus /></el-icon>发布我的闲置</el-button>
-        </div>
       </div>
     </section>
 
@@ -93,7 +90,7 @@
     </section>
 
     <section class="container section">
-      <SectionTitle title="最新发布" subtitle="新鲜好物抢先看" to="/products" />
+      <SectionTitle title="最新发布" subtitle="新鲜好物抢先看" />
       <el-skeleton v-if="loading" :rows="5" animated />
       <div v-else-if="home.latest.length" class="product-grid">
         <ProductCard v-for="(p, i) in home.latest" :key="p.id" v-reveal="{ delay: (i % 4) * 80 }" :product="p" />
@@ -432,9 +429,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
   font-size: 13px;
   color: var(--c-muted);
 }
-.stat-cta {
-  margin-left: auto;
-}
 
 .category-grid {
   display: grid;
@@ -560,13 +554,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
   }
   .stat-item strong {
     font-size: 21px;
-  }
-  .stat-cta {
-    margin-left: 0;
-    width: 100%;
-  }
-  .stat-cta .el-button {
-    width: 100%;
   }
   .category-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));

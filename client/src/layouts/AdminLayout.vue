@@ -40,7 +40,6 @@
           </el-breadcrumb>
         </div>
         <div class="header-right">
-          <router-link to="/" class="back-link hide-mobile"><el-icon><HomeFilled /></el-icon>返回前台</router-link>
           <el-dropdown trigger="click" @command="handleCommand">
             <span class="admin-user">
               <el-avatar :size="30" :src="fileUrl(userStore.user?.avatar)">{{ userStore.user?.nickname?.slice(0, 1) }}</el-avatar>
@@ -178,16 +177,6 @@ function handleCommand(cmd) {
   display: flex;
   align-items: center;
   gap: 18px;
-}
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--c-muted);
-  font-size: 13px;
-}
-.back-link:hover {
-  color: var(--c-primary);
 }
 .admin-user {
   display: flex;

@@ -12,7 +12,6 @@
       <nav class="nav-links hide-mobile">
         <router-link to="/" class="nav-link" :class="{ active: route.path === '/' }">首页</router-link>
         <router-link to="/products" class="nav-link" :class="{ active: route.path.startsWith('/products') }">全部闲置</router-link>
-        <router-link to="/publish" class="nav-link" :class="{ active: route.path === '/publish' }">发布闲置</router-link>
         <router-link v-if="userStore.isAdmin" to="/admin/dashboard" class="nav-link" :class="{ active: route.path.startsWith('/admin') }">管理后台</router-link>
       </nav>
 
@@ -33,7 +32,6 @@
               <el-dropdown-menu>
                 <el-dropdown-item command="profile"><el-icon><User /></el-icon>个人中心</el-dropdown-item>
                 <el-dropdown-item command="orders"><el-icon><List /></el-icon>我的订单</el-dropdown-item>
-                <el-dropdown-item v-if="userStore.isAdmin" command="admin" divided><el-icon><Setting /></el-icon>管理后台</el-dropdown-item>
                 <el-dropdown-item command="logout" divided><el-icon><SwitchButton /></el-icon>退出登录</el-dropdown-item>
               </el-dropdown-menu>
             </template>
@@ -71,7 +69,6 @@
         <nav class="drawer-nav">
           <router-link to="/" @click="drawerVisible = false"><el-icon><HomeFilled /></el-icon>首页</router-link>
           <router-link to="/products" @click="drawerVisible = false"><el-icon><Goods /></el-icon>全部闲置</router-link>
-          <router-link to="/publish" @click="drawerVisible = false"><el-icon><Plus /></el-icon>发布闲置</router-link>
           <template v-if="userStore.isLogin">
             <router-link to="/user/profile" @click="drawerVisible = false"><el-icon><User /></el-icon>个人中心</router-link>
             <router-link to="/user/orders" @click="drawerVisible = false"><el-icon><Tickets /></el-icon>我的订单</router-link>
@@ -104,7 +101,6 @@ const drawerVisible = ref(false);
 function handleCommand(cmd) {
   if (cmd === 'profile') router.push('/user/profile');
   else if (cmd === 'orders') router.push('/user/orders');
-  else if (cmd === 'admin') router.push('/admin/dashboard');
   else if (cmd === 'logout') handleLogout();
 }
 

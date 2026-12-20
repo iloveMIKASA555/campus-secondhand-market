@@ -41,9 +41,7 @@
         </div>
       </div>
 
-      <EmptyState v-if="!loading && !list.length" icon="Box" :text="emptyText" description="把闲置好物发布出来，让它遇见新主人">
-        <el-button type="primary" round @click="router.push('/publish')">去发布闲置</el-button>
-      </EmptyState>
+      <EmptyState v-if="!loading && !list.length" icon="Box" :text="emptyText" description="把闲置好物发布出来，让它遇见新主人" />
     </div>
 
     <el-pagination v-if="total > pageSize" :current-page="page" :page-size="pageSize" :total="total" layout="prev, pager, next, total" background @current-change="(p) => { page = p; fetchList() }" />

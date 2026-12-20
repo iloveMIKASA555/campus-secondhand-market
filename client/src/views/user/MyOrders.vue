@@ -80,9 +80,7 @@
         </div>
       </div>
 
-      <EmptyState v-if="!loading && !list.length" icon="Tickets" :text="type === 'buy' ? '你还没有买到的订单' : '你还没有卖出的订单'" :description="type === 'buy' ? '去逛逛，把心仪的闲置带回家' : '发布闲置后，买家下单会显示在这里'">
-        <el-button type="primary" round @click="router.push(type === 'buy' ? '/products' : '/publish')">{{ type === 'buy' ? '去逛逛' : '去发布闲置' }}</el-button>
-      </EmptyState>
+      <EmptyState v-if="!loading && !list.length" icon="Tickets" :text="type === 'buy' ? '你还没有买到的订单' : '你还没有卖出的订单'" :description="type === 'buy' ? '去逛逛，把心仪的闲置带回家' : '发布闲置后，买家下单会显示在这里'" />
     </div>
 
     <el-pagination v-if="total > pageSize" :current-page="page" :page-size="pageSize" :total="total" layout="prev, pager, next, total" background @current-change="(p) => { page = p; fetchList() }" />

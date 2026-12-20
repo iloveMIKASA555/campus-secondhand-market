@@ -34,24 +34,23 @@
         <div class="filter-row wraps">
           <div class="price-range">
             <span class="filter-label">价格：</span>
-            <el-input v-model="filters.minPrice" placeholder="最低价" type="number" :min="0" clearable class="price-input" />
+            <el-input v-model="filters.minPrice" placeholder="最低价" type="number" :min="0" clearable class="price-input" @keyup.enter="applyFilters" @clear="applyFilters" />
             <span class="dash">—</span>
-            <el-input v-model="filters.maxPrice" placeholder="最高价" type="number" :min="0" clearable class="price-input" />
+            <el-input v-model="filters.maxPrice" placeholder="最高价" type="number" :min="0" clearable class="price-input" @keyup.enter="applyFilters" @clear="applyFilters" />
           </div>
 
           <div class="selects">
             <span class="filter-label">成色：</span>
-            <el-select v-model="filters.condition" placeholder="全部成色" clearable class="w-130">
+            <el-select v-model="filters.condition" placeholder="全部成色" clearable class="w-130" @change="applyFilters">
               <el-option v-for="c in conditions" :key="c" :label="c" :value="c" />
             </el-select>
             <span class="filter-label">排序：</span>
-            <el-select v-model="filters.sort" class="w-140">
+            <el-select v-model="filters.sort" class="w-140" @change="applyFilters">
               <el-option label="最新发布" value="latest" />
               <el-option label="价格从低到高" value="price_asc" />
               <el-option label="价格从高到低" value="price_desc" />
               <el-option label="最多浏览" value="hot" />
             </el-select>
-            <el-button type="primary" plain @click="applyFilters">应用筛选</el-button>
           </div>
         </div>
       </div>

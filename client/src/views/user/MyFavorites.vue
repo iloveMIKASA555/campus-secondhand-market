@@ -12,9 +12,7 @@
           <button class="remove-btn" title="取消收藏" @click="remove(p)"><el-icon><Close /></el-icon> 取消收藏</button>
         </div>
       </div>
-      <EmptyState v-else-if="!loading" icon="Star" text="还没有收藏任何闲置" description="浏览商品时点击「收藏」，方便下次快速找到">
-        <el-button type="primary" round @click="router.push('/products')">去逛逛</el-button>
-      </EmptyState>
+      <EmptyState v-else-if="!loading" icon="Star" text="还没有收藏任何闲置" description="浏览商品时点击「收藏」，方便下次快速找到" />
     </div>
   </div>
 </template>
