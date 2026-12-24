@@ -248,6 +248,10 @@ test('留言与回复、站内通知', async () => {
 
 test('管理员功能：看板统计、违规下架/恢复、禁用用户使其 token 失效', async () => {
   const admin = await login('admin');
+  // 管理员账号不能购买商品
+  const adminBuy = await api('POST', '/api/orders', { productId: 12 }, admin);
+  assert.equal(adminBuy.status, 403);
+  assert.match(adminBuy.json.message, /管理员账号不能购买商品/);
   const stats = await api('GET', '/api/admin/stats', undefined, admin);
   assert.equal(stats.status, 200);
   assert.ok(stats.json.data.cards.userCount >= 4);

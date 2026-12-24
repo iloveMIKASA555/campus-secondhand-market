@@ -62,12 +62,16 @@
               <el-button v-if="isOwner" type="primary" size="large" round @click="router.push(`/publish?id=${product.id}`)">
                 <el-icon style="margin-right: 4px"><Edit /></el-icon>编辑商品
               </el-button>
+              <el-button v-else-if="userStore.isAdmin" type="warning" size="large" round class="buy-btn" disabled>
+                <el-icon style="margin-right: 4px"><ShoppingCart /></el-icon>管理员不可购买
+              </el-button>
               <el-button v-else type="warning" size="large" round class="buy-btn" :disabled="product.status !== 'on_sale'" @click="openBuy">
                 <el-icon style="margin-right: 4px"><ShoppingCart /></el-icon>
                 {{ product.status === 'on_sale' ? '立即购买' : productStatusLabel(product.status) }}
               </el-button>
             </div>
             <p v-if="isOwner" class="own-tip text-muted">这是你发布的商品，可在「个人中心 - 我的发布」中管理上下架</p>
+            <p v-else-if="userStore.isAdmin" class="own-tip text-muted">管理员账号仅用于平台管理，不能购买商品</p>
             <p v-else-if="product.status !== 'on_sale'" class="own-tip text-muted">{{ statusAlert.title }}</p>
 
             <div class="seller-card">
@@ -319,6 +323,7 @@ async function toggleFavorite() {
 
 function openBuy() {
   if (!userStore.isLogin) return goLogin();
+  if (userStore.isAdmin) return ElMessage.warning('管理员账号不能购买商品');
   orderForm.tradeType = 'meet';
   orderForm.remark = '';
   buyVisible.value = true;

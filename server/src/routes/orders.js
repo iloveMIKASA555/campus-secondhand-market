@@ -26,6 +26,7 @@ router.post('/', (req, res) => {
   const tradeType = ['meet', 'pickup'].includes(req.body?.tradeType) ? req.body.tradeType : 'meet';
   const remark = String(req.body?.remark || '').trim().slice(0, 200);
   if (!productId) throw new HttpError(400, '缺少商品信息');
+  if (req.user.role === 'admin') throw new HttpError(403, '管理员账号不能购买商品');
 
   const order = transaction(() => {
     const product = db.prepare('SELECT * FROM products WHERE id = ?').get(productId);
