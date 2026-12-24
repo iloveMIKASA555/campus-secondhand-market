@@ -252,6 +252,18 @@ test('管理员功能：看板统计、违规下架/恢复、禁用用户使其 
   const adminBuy = await api('POST', '/api/orders', { productId: 12 }, admin);
   assert.equal(adminBuy.status, 403);
   assert.match(adminBuy.json.message, /管理员账号不能购买商品/);
+  // 管理员只能浏览前台：收藏、留言、发布、改资料等前台操作全部拒绝
+  const adminFav = await api('POST', '/api/favorites/12', undefined, admin);
+  assert.equal(adminFav.status, 403);
+  assert.match(adminFav.json.message, /只能浏览前台/);
+  const adminComment = await api('POST', '/api/products/12/comments', { content: '管理员不应能留言' }, admin);
+  assert.equal(adminComment.status, 403);
+  assert.match(adminComment.json.message, /只能浏览前台/);
+  const adminPublish = await api('POST', '/api/products', { title: '管理员发布测试', categoryId: 1, price: 10, condition: '全新', description: '管理员不应能发布商品' }, admin);
+  assert.equal(adminPublish.status, 403);
+  assert.match(adminPublish.json.message, /只能浏览前台/);
+  const adminProfile = await api('PUT', '/api/auth/profile', { nickname: '改名' }, admin);
+  assert.equal(adminProfile.status, 403);
   const stats = await api('GET', '/api/admin/stats', undefined, admin);
   assert.equal(stats.status, 200);
   assert.ok(stats.json.data.cards.userCount >= 4);

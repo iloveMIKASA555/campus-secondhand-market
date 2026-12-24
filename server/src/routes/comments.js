@@ -1,7 +1,7 @@
 const express = require('express');
 const { db } = require('../db');
 const { HttpError, ok } = require('../utils/http');
-const { auth, optionalAuth } = require('../middleware/auth');
+const { auth, optionalAuth, forbidAdmin } = require('../middleware/auth');
 const { notify } = require('../utils/notify');
 
 const router = express.Router();
@@ -23,7 +23,7 @@ router.get('/products/:id/comments', optionalAuth, (req, res) => {
   ok(res, rows);
 });
 
-router.post('/products/:id/comments', auth, (req, res) => {
+router.post('/products/:id/comments', auth, forbidAdmin, (req, res) => {
   const productId = Number(req.params.id);
   const product = db.prepare('SELECT id, title, seller_id FROM products WHERE id = ?').get(productId);
   if (!product) throw new HttpError(404, '商品不存在');
@@ -60,7 +60,7 @@ router.post('/products/:id/comments', auth, (req, res) => {
   ok(res, { ...row, is_seller: row.user_id === product.seller_id }, '留言成功', 201);
 });
 
-router.delete('/comments/:id', auth, (req, res) => {
+router.delete('/comments/:id', auth, forbidAdmin, (req, res) => {
   const id = Number(req.params.id);
   const comment = db.prepare('SELECT * FROM comments WHERE id = ?').get(id);
   if (!comment) throw new HttpError(404, '留言不存在');

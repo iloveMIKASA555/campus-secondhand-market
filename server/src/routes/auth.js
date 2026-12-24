@@ -5,7 +5,7 @@ const crypto = require('node:crypto');
 const config = require('../config');
 const { db } = require('../db');
 const { HttpError, ok, safeUser } = require('../utils/http');
-const { auth } = require('../middleware/auth');
+const { auth, forbidAdmin } = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -95,7 +95,7 @@ router.get('/me', auth, (req, res) => {
   ok(res, safeUser(req.user));
 });
 
-router.put('/profile', auth, (req, res) => {
+router.put('/profile', auth, forbidAdmin, (req, res) => {
   const { nickname, phone = '', email = '', avatar = '' } = req.body || {};
   if (!nickname || !String(nickname).trim() || String(nickname).trim().length > 20) throw new HttpError(400, '昵称不能为空且不超过 20 个字');
   if (phone && !/^1\d{10}$/.test(phone)) throw new HttpError(400, '手机号格式不正确');
@@ -112,7 +112,7 @@ router.put('/profile', auth, (req, res) => {
   ok(res, safeUser(user), '资料已更新');
 });
 
-router.put('/password', auth, (req, res) => {
+router.put('/password', auth, forbidAdmin, (req, res) => {
   const { oldPassword, newPassword } = req.body || {};
   if (!oldPassword || !newPassword) throw new HttpError(400, '请填写原密码和新密码');
   if (newPassword.length < 6 || newPassword.length > 20) throw new HttpError(400, '新密码长度需为 6-20 位');

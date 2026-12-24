@@ -77,6 +77,10 @@ router.beforeEach(async (to) => {
       ElMessage.warning('无权限访问后台管理，仅管理员可进入');
       return { path: '/' };
     }
+    if (!to.meta.requiresAdmin && store.user?.role === 'admin') {
+      ElMessage.warning('管理员账号只能浏览前台，不能进行该操作');
+      return { path: '/' };
+    }
   }
 
   if ((to.path === '/login' || to.path === '/register') && store.token && store.user) {

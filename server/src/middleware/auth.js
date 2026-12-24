@@ -34,4 +34,9 @@ function requireAdmin(req, res, next) {
   next();
 }
 
-module.exports = { auth, optionalAuth, requireAdmin };
+function forbidAdmin(req, res, next) {
+  if (req.user && req.user.role === 'admin') return next(new HttpError(403, '管理员账号只能浏览前台，不能进行此操作'));
+  next();
+}
+
+module.exports = { auth, optionalAuth, requireAdmin, forbidAdmin };

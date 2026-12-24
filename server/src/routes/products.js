@@ -1,7 +1,7 @@
 const express = require('express');
 const { db } = require('../db');
 const { HttpError, ok } = require('../utils/http');
-const { auth, optionalAuth } = require('../middleware/auth');
+const { auth, optionalAuth, forbidAdmin } = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -184,7 +184,7 @@ router.get('/:id', optionalAuth, (req, res) => {
   ok(res, { product, seller, favorited, related });
 });
 
-router.post('/', auth, (req, res) => {
+router.post('/', auth, forbidAdmin, (req, res) => {
   const data = validateProductBody(req.body);
   const info = db
     .prepare(
@@ -208,7 +208,7 @@ router.post('/', auth, (req, res) => {
   ok(res, product, '发布成功', 201);
 });
 
-router.put('/:id', auth, (req, res) => {
+router.put('/:id', auth, forbidAdmin, (req, res) => {
   const id = Number(req.params.id);
   const product = db.prepare('SELECT * FROM products WHERE id = ?').get(id);
   if (!product) throw new HttpError(404, '商品不存在');
@@ -237,7 +237,7 @@ router.put('/:id', auth, (req, res) => {
   ok(res, parseProduct(db.prepare('SELECT * FROM products WHERE id = ?').get(id)), '修改成功');
 });
 
-router.put('/:id/status', auth, (req, res) => {
+router.put('/:id/status', auth, forbidAdmin, (req, res) => {
   const id = Number(req.params.id);
   const product = db.prepare('SELECT * FROM products WHERE id = ?').get(id);
   if (!product) throw new HttpError(404, '商品不存在');
@@ -255,7 +255,7 @@ router.put('/:id/status', auth, (req, res) => {
   ok(res, { id, status: target }, target === 'on_sale' ? '已重新上架' : '已下架');
 });
 
-router.delete('/:id', auth, (req, res) => {
+router.delete('/:id', auth, forbidAdmin, (req, res) => {
   const id = Number(req.params.id);
   const product = db.prepare('SELECT * FROM products WHERE id = ?').get(id);
   if (!product) throw new HttpError(404, '商品不存在');

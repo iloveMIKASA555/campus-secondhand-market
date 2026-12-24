@@ -1,7 +1,7 @@
 const express = require('express');
 const { db, transaction } = require('../db');
 const { HttpError, ok, genOrderNo } = require('../utils/http');
-const { auth } = require('../middleware/auth');
+const { auth, forbidAdmin } = require('../middleware/auth');
 const { notify } = require('../utils/notify');
 
 const router = express.Router();
@@ -77,7 +77,7 @@ router.get('/', (req, res) => {
   ok(res, { list, total, page, pageSize });
 });
 
-router.put('/:id/confirm', (req, res) => {
+router.put('/:id/confirm', forbidAdmin, (req, res) => {
   const order = transaction(() => {
     const o = db.prepare('SELECT * FROM orders WHERE id = ?').get(Number(req.params.id));
     if (!o) throw new HttpError(404, '订单不存在');
@@ -90,7 +90,7 @@ router.put('/:id/confirm', (req, res) => {
   ok(res, order, '已确认订单');
 });
 
-router.put('/:id/complete', (req, res) => {
+router.put('/:id/complete', forbidAdmin, (req, res) => {
   const order = transaction(() => {
     const o = db.prepare('SELECT * FROM orders WHERE id = ?').get(Number(req.params.id));
     if (!o) throw new HttpError(404, '订单不存在');
@@ -106,7 +106,7 @@ router.put('/:id/complete', (req, res) => {
   ok(res, order, '交易完成');
 });
 
-router.put('/:id/cancel', (req, res) => {
+router.put('/:id/cancel', forbidAdmin, (req, res) => {
   const reason = String(req.body?.reason || '').trim().slice(0, 100);
   const order = transaction(() => {
     const o = db.prepare('SELECT * FROM orders WHERE id = ?').get(Number(req.params.id));

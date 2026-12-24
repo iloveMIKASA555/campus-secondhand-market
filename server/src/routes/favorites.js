@@ -1,10 +1,10 @@
 const express = require('express');
 const { db } = require('../db');
 const { HttpError, ok } = require('../utils/http');
-const { auth } = require('../middleware/auth');
+const { auth, forbidAdmin } = require('../middleware/auth');
 
 const router = express.Router();
-router.use(auth);
+router.use(auth, forbidAdmin);
 
 router.get('/', (req, res) => {
   const rows = db

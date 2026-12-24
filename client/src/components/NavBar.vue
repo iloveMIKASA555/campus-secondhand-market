@@ -17,7 +17,7 @@
 
       <div class="nav-right">
         <template v-if="userStore.isLogin && userStore.user">
-          <button class="icon-btn hide-mobile" title="消息通知" @click="router.push('/user/messages')">
+          <button v-if="!userStore.isAdmin" class="icon-btn hide-mobile" title="消息通知" @click="router.push('/user/messages')">
             <el-badge :value="userStore.unread" :hidden="!userStore.unread" :max="99">
               <el-icon :size="20"><Bell /></el-icon>
             </el-badge>
@@ -30,9 +30,11 @@
             </span>
             <template #dropdown>
               <el-dropdown-menu>
-                <el-dropdown-item command="profile"><el-icon><User /></el-icon>个人中心</el-dropdown-item>
-                <el-dropdown-item command="orders"><el-icon><List /></el-icon>我的订单</el-dropdown-item>
-                <el-dropdown-item command="logout" divided><el-icon><SwitchButton /></el-icon>退出登录</el-dropdown-item>
+                <template v-if="!userStore.isAdmin">
+                  <el-dropdown-item command="profile"><el-icon><User /></el-icon>个人中心</el-dropdown-item>
+                  <el-dropdown-item command="orders"><el-icon><List /></el-icon>我的订单</el-dropdown-item>
+                </template>
+                <el-dropdown-item command="logout" :divided="!userStore.isAdmin"><el-icon><SwitchButton /></el-icon>退出登录</el-dropdown-item>
               </el-dropdown-menu>
             </template>
           </el-dropdown>
@@ -70,10 +72,14 @@
           <router-link to="/" @click="drawerVisible = false"><el-icon><HomeFilled /></el-icon>首页</router-link>
           <router-link to="/products" @click="drawerVisible = false"><el-icon><Goods /></el-icon>全部闲置</router-link>
           <template v-if="userStore.isLogin">
-            <router-link to="/user/profile" @click="drawerVisible = false"><el-icon><User /></el-icon>个人中心</router-link>
-            <router-link to="/user/orders" @click="drawerVisible = false"><el-icon><Tickets /></el-icon>我的订单</router-link>
-            <router-link to="/user/messages" @click="drawerVisible = false"><el-icon><Bell /></el-icon>消息通知<span v-if="userStore.unread" class="dot">{{ userStore.unread }}</span></router-link>
-            <router-link v-if="userStore.isAdmin" to="/admin/dashboard" @click="drawerVisible = false"><el-icon><Setting /></el-icon>管理后台</router-link>
+            <template v-if="userStore.isAdmin">
+              <router-link to="/admin/dashboard" @click="drawerVisible = false"><el-icon><Setting /></el-icon>管理后台</router-link>
+            </template>
+            <template v-else>
+              <router-link to="/user/profile" @click="drawerVisible = false"><el-icon><User /></el-icon>个人中心</router-link>
+              <router-link to="/user/orders" @click="drawerVisible = false"><el-icon><Tickets /></el-icon>我的订单</router-link>
+              <router-link to="/user/messages" @click="drawerVisible = false"><el-icon><Bell /></el-icon>消息通知<span v-if="userStore.unread" class="dot">{{ userStore.unread }}</span></router-link>
+            </template>
             <a href="javascript:;" @click="handleLogout"><el-icon><SwitchButton /></el-icon>退出登录</a>
           </template>
           <template v-else>

@@ -55,7 +55,7 @@
             </ul>
 
             <div class="actions">
-              <el-button size="large" :type="favorited ? 'warning' : 'default'" plain round class="fav-btn" @click="toggleFavorite">
+              <el-button size="large" :type="favorited ? 'warning' : 'default'" plain round class="fav-btn" :disabled="userStore.isAdmin" @click="toggleFavorite">
                 <el-icon style="margin-right: 4px"><StarFilled v-if="favorited" /><Star v-else /></el-icon>
                 {{ favorited ? '已收藏' : '收藏' }}
               </el-button>
@@ -71,7 +71,7 @@
               </el-button>
             </div>
             <p v-if="isOwner" class="own-tip text-muted">这是你发布的商品，可在「个人中心 - 我的发布」中管理上下架</p>
-            <p v-else-if="userStore.isAdmin" class="own-tip text-muted">管理员账号仅用于平台管理，不能购买商品</p>
+            <p v-else-if="userStore.isAdmin" class="own-tip text-muted">管理员账号只能浏览前台，不能进行购买、收藏、留言等操作</p>
             <p v-else-if="product.status !== 'on_sale'" class="own-tip text-muted">{{ statusAlert.title }}</p>
 
             <div class="seller-card">
@@ -94,7 +94,7 @@
         <div class="card block" v-reveal>
           <h3 class="block-title">留言问答 <small class="text-muted">（{{ comments.length }}）</small></h3>
 
-          <div v-if="userStore.isLogin" class="comment-form">
+          <div v-if="userStore.isLogin && !userStore.isAdmin" class="comment-form">
             <el-avatar :size="36" :src="fileUrl(userStore.user?.avatar)">{{ userStore.user?.nickname?.slice(0, 1) }}</el-avatar>
             <div class="comment-form-main">
               <el-input v-model="newComment" type="textarea" :rows="2" maxlength="300" show-word-limit placeholder="对这件商品有什么想问的？留言告诉卖家吧～" />
@@ -102,6 +102,9 @@
                 <el-button type="primary" round :loading="posting" @click="submitComment(null)">发表留言</el-button>
               </div>
             </div>
+          </div>
+          <div v-else-if="userStore.isAdmin" class="login-tip">
+            <span>管理员账号只能浏览前台，不能发表留言</span>
           </div>
           <div v-else class="login-tip">
             <span>登录后即可向卖家提问、回复留言</span>
@@ -120,7 +123,7 @@
                 </div>
                 <p class="comment-content">{{ c.content }}</p>
                 <div class="comment-actions">
-                  <el-button v-if="userStore.isLogin" text size="small" type="primary" @click="startReply(c.id)">{{ replyingId === c.id ? '取消回复' : '回复' }}</el-button>
+                  <el-button v-if="userStore.isLogin && !userStore.isAdmin" text size="small" type="primary" @click="startReply(c.id)">{{ replyingId === c.id ? '取消回复' : '回复' }}</el-button>
                   <el-button v-if="canDelete(c)" text size="small" type="danger" @click="removeComment(c)">删除</el-button>
                 </div>
 
@@ -136,7 +139,7 @@
                       </div>
                       <p class="comment-content">{{ r.content }}</p>
                       <div class="comment-actions">
-                        <el-button v-if="userStore.isLogin" text size="small" type="primary" @click="startReply(r.id, c.id)">{{ replyingId === r.id ? '取消回复' : '回复' }}</el-button>
+                        <el-button v-if="userStore.isLogin && !userStore.isAdmin" text size="small" type="primary" @click="startReply(r.id, c.id)">{{ replyingId === r.id ? '取消回复' : '回复' }}</el-button>
                         <el-button v-if="canDelete(r)" text size="small" type="danger" @click="removeComment(r)">删除</el-button>
                       </div>
                     </div>
@@ -265,7 +268,7 @@ function repliesOf(id) {
   return comments.value.filter((c) => c.parent_id === id);
 }
 function canDelete(c) {
-  if (!userStore.user) return false;
+  if (!userStore.user || userStore.user.role === 'admin') return false;
   return userStore.user.id === c.user_id || userStore.user.id === product.value?.seller_id || userStore.user.role === 'admin';
 }
 
@@ -309,6 +312,7 @@ async function loadComments(id) {
 
 async function toggleFavorite() {
   if (!userStore.isLogin) return goLogin();
+  if (userStore.isAdmin) return ElMessage.warning('管理员账号只能浏览前台，不能进行此操作');
   try {
     if (favorited.value) {
       await api.removeFavorite(product.value.id);
@@ -345,6 +349,7 @@ async function submitOrder() {
 }
 
 async function submitComment(parentId) {
+  if (userStore.isAdmin) return ElMessage.warning('管理员账号只能浏览前台，不能进行此操作');
   const content = newComment.value.trim();
   if (!content) return ElMessage.warning('请先输入留言内容');
   if (!userStore.isLogin) return goLogin();
@@ -375,6 +380,7 @@ function cancelReply() {
 }
 
 async function submitReply(topId) {
+  if (userStore.isAdmin) return ElMessage.warning('管理员账号只能浏览前台，不能进行此操作');
   const content = replyContent.value.trim();
   if (!content) return ElMessage.warning('请先输入回复内容');
   posting.value = true;
@@ -390,6 +396,7 @@ async function submitReply(topId) {
 }
 
 async function removeComment(c) {
+  if (userStore.isAdmin) return ElMessage.warning('管理员账号只能浏览前台，不能进行此操作');
   try {
     await ElMessageBox.confirm('确定删除这条留言吗？其下的回复也会一并删除。', '删除留言', { type: 'warning' });
   } catch {
